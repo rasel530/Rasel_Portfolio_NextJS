@@ -130,7 +130,7 @@ export function ProjectsSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
                     >
-                      Live demo
+                      {project.liveLabel ?? "Live demo"}
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}

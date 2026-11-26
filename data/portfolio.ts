@@ -78,6 +78,8 @@ export interface Project {
     isRealCapture: boolean;
   };
   liveUrl?: string;
+  /** Label for `liveUrl`. Defaults to "Live demo" in the card. */
+  liveLabel?: string;
   sourceUrl?: string;
   caseStudy?: CaseStudy;
 }
@@ -324,11 +326,11 @@ export const projects: Project[] = [
     tags: ["Laravel 12", "Alpine.js 3", "Tailwind CSS v4", "PostgreSQL", "Vite"],
     status: "Active development",
     image: {
-      src: "/images/projects/dstar-pos.svg",
-      alt: "Stylised illustration representing the D Star POS register and reporting interface.",
+      src: "/images/projects/dstar-pos.jpg",
+      alt: "D Star POS dashboard: branch sales summary, order and product counts, revenue panel and quick stats.",
       width: 1200,
       height: 750,
-      isRealCapture: false,
+      isRealCapture: true,
     },
     sourceUrl: "https://github.com/rasel530/dstar-cloud-pos",
     caseStudy: {
@@ -343,38 +345,28 @@ export const projects: Project[] = [
   {
     id: "smart-technologies-b2c",
     name: "Smart Technologies B2C Website",
-    category: "E-commerce · Redevelopment",
+    category: "E-commerce · Retail storefront",
     description:
-      "Redevelopment of the Smart Technologies Bangladesh B2C e-commerce platform. A typed Next.js storefront talks to a Node.js and Express API with Prisma and JWT authentication over PostgreSQL and Redis, orchestrated with Docker. Login, registration, profile and account flows were rebuilt and verified as part of the work.",
-    role: "Full-stack redevelopment of the storefront and account flows against a containerised API.",
-    tags: [
-      "Next.js 14",
-      "React 18",
-      "TypeScript",
-      "Tailwind CSS",
-      "Express 5",
-      "Prisma",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-    ],
-    status: "Redevelopment",
+      "The live B2C e-commerce website for Smart Technologies (BD) Ltd., the group's ICT distribution business — a large multi-category catalogue spanning laptops, components, networking, surveillance, software and office equipment, with brand pages and category navigation across the full range.",
+    role: "Design, development and maintenance of the storefront, alongside web and mail server administration for the group's sites.",
+    tags: ["WordPress", "WooCommerce", "PHP", "MySQL"],
+    status: "Live",
     image: {
-      src: "/images/projects/smart-technologies.svg",
-      alt: "Stylised illustration representing the Smart Technologies B2C storefront and API.",
+      src: "/images/projects/smart-technologies.jpg",
+      alt: "Smart Technologies B2C storefront homepage: category sidebar, product search, a HiFuture promotion banner and new-arrival listings.",
       width: 1200,
       height: 750,
-      isRealCapture: false,
+      isRealCapture: true,
     },
-    sourceUrl:
-      "https://github.com/rasel530/Smart-Technologies-Bangladesh-B2C-Website-Redevelopment",
+    liveUrl: "https://smartbd.com/",
+    liveLabel: "Visit site",
     caseStudy: {
       challenge:
-        "An existing B2C e-commerce site needed a modern, type-safe stack and a trustworthy account experience, without discarding the business logic the storefront already relied on.",
+        "A group-level ICT distributor sells across an unusually wide range — laptops, components, networking, surveillance, software and office equipment — and the storefront has to keep all of it navigable, current, and consistent with the brands it carries.",
       approach:
-        "Separate a typed Next.js storefront from a Node API, share types across the boundary, and use Prisma over PostgreSQL with Redis caching. Keep JWT-based authentication explicit, and run the whole stack under Docker so environments match.",
+        "Organise the catalogue around clear top-level categories and per-brand pages so a buyer can narrow a large range quickly instead of searching blind, and treat the storefront as continuously maintained product rather than a one-off build.",
       solution:
-        "A Next.js 14 and React 18 storefront in TypeScript against an Express 5 API with Prisma, PostgreSQL, Redis and JWT authentication, containerised with Docker. Authentication, registration, profile and account flows were rebuilt and verified.",
+        "The live B2C storefront for the group: category and brand navigation across the full ICT range, product listings and promotions, and ongoing design, development and maintenance — alongside the web and mail server administration behind the group's sites.",
     },
   },
   {

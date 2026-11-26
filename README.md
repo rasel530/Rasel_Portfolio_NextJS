@@ -153,6 +153,38 @@ Theme is driven by a `data-theme="dark" | "light"` attribute on `<html>`:
 A filled honeypot returns `ok` without sending, so bots get no feedback. Message
 bodies are never written to logs.
 
+### Activating email delivery
+
+Delivery runs through [Resend](https://resend.com). **No domain purchase or DNS
+verification is needed to go live**, because the recipient is the account
+owner's own address.
+
+1. Create a free account at [resend.com/signup](https://resend.com/signup)
+   using **raselbepari88@gmail.com**.
+   This matters: the `onboarding@resend.dev` test sender is only permitted to
+   deliver to the account's *own* address — any other recipient returns
+   `403 You can only send testing emails to your own email address`.
+2. Create an API key with **Sending access** at
+   [resend.com/api-keys](https://resend.com/api-keys).
+3. Put it in `.env.local` (gitignored, never committed) as `RESEND_API_KEY`.
+4. Add the same three variables to Vercel under
+   **Project → Settings → Environment Variables**, then redeploy.
+5. Restart the local server so the new value is picked up.
+
+| Variable             | Value                                  |
+| -------------------- | -------------------------------------- |
+| `RESEND_API_KEY`     | your key — server-only, never exposed  |
+| `CONTACT_FROM_EMAIL` | `Portfolio <onboarding@resend.dev>`    |
+| `CONTACT_TO_EMAIL`   | `raselbepari88@gmail.com`              |
+
+The free tier allows 100 emails/day and 3,000/month. To later send from your own
+domain, verify it in Resend and point `CONTACT_FROM_EMAIL` at that address.
+
+**Abuse note:** the endpoint is public and protected by a honeypot plus Resend's
+own abuse detection, but it is not rate-limited — a deliberate choice, because
+in-memory limits do not survive across serverless invocations. The 100/day cap
+bounds the worst case.
+
 ---
 
 ## Deployment (Vercel)

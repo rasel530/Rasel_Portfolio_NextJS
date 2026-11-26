@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { contact } from "@/data/portfolio";
 import { isHoneypotTripped, validateContact } from "@/lib/contact";
+import {
+  clientIp,
+  isTurnstileConfigured,
+  verifyTurnstileToken,
+} from "@/lib/turnstile";
 
 /**
  * Contact endpoint.
@@ -12,6 +17,11 @@ import { isHoneypotTripped, validateContact } from "@/lib/contact";
  *   RESEND_API_KEY        – Resend API key (server-side only)
  *   CONTACT_FROM_EMAIL    – a verified sender, e.g. "Portfolio <hello@domain>"
  *   CONTACT_TO_EMAIL      – optional; defaults to the published address
+ *
+ * Bot protection is layered, strongest first:
+ *   1. TURNSTILE_SECRET_KEY set → Cloudflare Turnstile token is required and
+ *      verified before anything is sent.
+ *   2. Always → a filled honeypot is accepted silently and delivers nothing.
  *
  * Message bodies are never logged. Failures are reported by status only.
  */
@@ -38,6 +48,22 @@ export async function POST(request: Request) {
   // Honeypot tripped: report success so the bot does not retry, deliver nothing.
   if (isHoneypotTripped(result.data)) {
     return NextResponse.json({ ok: true });
+  }
+
+  // Bot verification. Enforced only once a Turnstile secret is configured, so
+  // the form keeps working before the keys exist.
+  if (isTurnstileConfigured()) {
+    const raw = payload as Record<string, unknown>;
+    const token =
+      typeof raw.turnstileToken === "string" ? raw.turnstileToken : "";
+    const verified = await verifyTurnstileToken(token, clientIp(request));
+
+    if (!verified) {
+      return NextResponse.json(
+        { ok: false, error: "captcha_failed" },
+        { status: 400 },
+      );
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY;

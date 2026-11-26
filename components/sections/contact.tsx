@@ -93,7 +93,10 @@ export function ContactSection() {
             used to reply to you.
           </p>
           <div className="mt-6">
-            <ContactForm fallbackEmail={contact.email} />
+            <ContactForm
+              fallbackEmail={contact.email}
+              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+            />
           </div>
         </div>
       </div>

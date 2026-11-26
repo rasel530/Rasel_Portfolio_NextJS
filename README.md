@@ -142,16 +142,55 @@ Theme is driven by a `data-theme="dark" | "light"` attribute on `<html>`:
 
 `POST /api/contact` validates on the server and returns:
 
-| Status | Code             | Meaning                                    |
-| ------ | ---------------- | ------------------------------------------ |
-| 400    | `bad_request`    | Malformed body                              |
-| 422    | `validation`     | Field-level errors (shape matches the UI)   |
-| 503    | `not_configured` | No `RESEND_API_KEY` — honest fallback shown |
-| 502    | `send_failed`    | Provider rejected the send                  |
-| 200    | `ok`             | Delivered                                   |
+| Status | Code              | Meaning                                     |
+| ------ | ----------------- | ------------------------------------------- |
+| 400    | `bad_request`     | Malformed body                               |
+| 400    | `validation`      | Field-level errors (shape matches the UI)    |
+| 400    | `captcha_failed`  | Turnstile token missing, expired or rejected |
+| 503    | `not_configured`  | No `RESEND_API_KEY` — honest fallback shown  |
+| 502    | `send_failed`     | Provider rejected the send                   |
+| 200    | `ok`              | Delivered                                    |
 
 A filled honeypot returns `ok` without sending, so bots get no feedback. Message
 bodies are never written to logs.
+
+### Bot verification
+
+Protection is layered. A hidden **honeypot** field always applies: it is invisible
+to people, skipped by keyboard and screen readers, and a filled value is
+accepted silently without delivering anything.
+
+That only stops naive form-fill bots, so the form also supports **Cloudflare
+Turnstile** — a CAPTCHA-free check where most visitors see nothing at all:
+
+1. Open the [Turnstile dashboard](https://dash.cloudflare.com/?to=/:account/turnstile)
+   and add a widget (free tier is ample for a portfolio).
+2. Add your domain. For local testing also add `localhost`.
+3. Copy both keys into `.env.local` and into Vercel:
+
+| Variable                       | Scope              |
+| ------------------------------ | ------------------ |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public — rendered into the widget |
+| `TURNSTILE_SECRET_KEY`           | Server-only — verifies the token  |
+
+Both are needed together. The client sends the token with the submission and the
+server verifies it against Cloudflare's Siteverify API before anything is sent;
+a failed check returns `400 captcha_failed` and delivers no mail. Tokens are
+single-use and short-lived, and the widget is reset after every attempt.
+
+**The site key is inlined at build time**, so changing it requires a rebuild.
+With both keys absent the form still works — there is simply no challenge, which
+is the current default.
+
+For local testing Cloudflare publishes [throwaway keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/):
+site key `1x00000000000000000000AA` and secret
+`1x0000000000000000000000000000000AA` (always pass), or secret
+`2x0000000000000000000000000000000AA` to simulate failure. Never use them in
+production.
+
+**No rate limiting is applied** — in-memory counters do not survive across
+serverless invocations, so a real limiter would need shared storage. Turnstile
+plus the honeypot, together with Resend's daily quota, bound the practical abuse.
 
 ### Activating email delivery
 
@@ -179,11 +218,6 @@ owner's own address.
 
 The free tier allows 100 emails/day and 3,000/month. To later send from your own
 domain, verify it in Resend and point `CONTACT_FROM_EMAIL` at that address.
-
-**Abuse note:** the endpoint is public and protected by a honeypot plus Resend's
-own abuse detection, but it is not rate-limited — a deliberate choice, because
-in-memory limits do not survive across serverless invocations. The 100/day cap
-bounds the worst case.
 
 ---
 

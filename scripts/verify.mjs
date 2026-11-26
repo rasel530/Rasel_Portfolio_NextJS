@@ -128,6 +128,26 @@ async function main() {
     args: ["--no-sandbox"],
   });
 
+  /**
+   * Navigate and wait until the page is actually usable.
+   *
+   * `networkidle` is not dependable here: a third-party challenge widget
+   * (Cloudflare Turnstile) holds connections open, so the network never goes
+   * idle and the wait simply times out. Wait for the DOM and a hydration
+   * signal instead, then allow a brief settle.
+   */
+  const openPage = async (page, url) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#home", { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  };
+
+  const reloadPage = async (page) => {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#home", { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  };
+
   // ---------------------------------------------------------------- viewports
   for (const vp of VIEWPORTS) {
     const t0 = Date.now();
@@ -143,7 +163,7 @@ async function main() {
     });
     page.on("pageerror", (e) => consoleErrors.push("pageerror: " + e.message));
 
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await openPage(page, BASE);
 
     // Force lazy images below the fold to load, otherwise they are still
     // `complete === false` and a silently broken image would look fine.
@@ -261,7 +281,7 @@ async function main() {
       viewport: { width: 1280, height: 900 },
     });
     const page = await context.newPage();
-    await page.goto(BASE, { waitUntil: "networkidle" });
+    await openPage(page, BASE);
 
     const report = await page.evaluate(() => {
       const inPage = Array.from(document.querySelectorAll('a[href^="#"]'));
@@ -326,7 +346,7 @@ async function main() {
       pass("theme choice persisted to localStorage", stored);
     else fail("theme persisted", `stored=${stored} attr=${themeAfter}`);
 
-    await page.reload({ waitUntil: "networkidle" });
+    await reloadPage(page);
     const themeAfterReload = await page.getAttribute("html", "data-theme");
     if (themeAfterReload === themeAfter)
       pass("theme survives reload (no flash of wrong theme)");
@@ -343,7 +363,7 @@ async function main() {
 
     // Reset to light for the remaining checks.
     await page.evaluate(() => window.localStorage.setItem("theme", "light"));
-    await page.reload({ waitUntil: "networkidle" });
+    await reloadPage(page);
 
     // ------------------------------------------------------------ wait, a11y
     // Skip link must be the first focusable element.

@@ -8,6 +8,7 @@ import {
   type ContactFieldErrors,
 } from "@/lib/contact";
 import { buttonClass } from "@/components/ui/button";
+import { TurnstileWidget } from "@/components/contact/turnstile-widget";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -16,6 +17,12 @@ const FIELD_CLASS =
   "w-full rounded-lg border bg-page px-3.5 py-2.5 text-sm text-ink transition-colors " +
   "placeholder:text-body/70 focus:border-accent aria-[invalid=true]:border-danger";
 
+interface ContactFormProps {
+  fallbackEmail: string;
+  /** When present, a Turnstile token is required before submitting. */
+  turnstileSiteKey?: string;
+}
+
 /**
  * Contact form.
  *
@@ -23,11 +30,20 @@ const FIELD_CLASS =
  * outcome. If server-side delivery is not configured the form says so and
  * points at the direct email address — it never claims a message was sent
  * when nothing was delivered.
+ *
+ * When a Turnstile site key is configured the widget is rendered and its token
+ * sent with the submission; the server still verifies it independently.
  */
-export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
+export function ContactForm({
+  fallbackEmail,
+  turnstileSiteKey,
+}: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Bumping this clears the widget; a token is only valid for one attempt.
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const prefix = useId();
 
   const fieldId = (name: string) => `${prefix}-${name}`;
@@ -68,6 +84,13 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
       return;
     }
 
+    if (turnstileSiteKey && !turnstileToken) {
+      fail(
+        "Please complete the verification just above the button, then send again.",
+      );
+      return;
+    }
+
     setStatus("submitting");
     setErrors({});
     setFeedback(null);
@@ -76,7 +99,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken: turnstileToken ?? "" }),
       });
 
       const payload: {
@@ -88,9 +111,20 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
 
       if (response.ok && payload?.ok) {
         form.reset();
+        setTurnstileReset((count) => count + 1);
         setStatus("success");
         setFeedback(
           "Thanks — your message has been sent. I'll get back to you shortly.",
+        );
+        return;
+      }
+
+      // The token was missing, expired or rejected. Clear it so a fresh one is
+      // issued rather than resubmitting a token that can never pass.
+      if (payload?.error === "captcha_failed") {
+        setTurnstileReset((count) => count + 1);
+        fail(
+          "The bot check didn't pass. Please run the verification again and resend.",
         );
         return;
       }
@@ -100,7 +134,10 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
         return;
       }
 
+      // Any failure after the request was sent has already consumed the token
+      // server-side, so the widget is cleared for the next attempt.
       if (response.status === 503) {
+        setTurnstileReset((count) => count + 1);
         fail(
           `This deployment can't send messages yet. Please email ${
             payload?.fallbackEmail ?? fallbackEmail
@@ -109,10 +146,12 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
         return;
       }
 
+      setTurnstileReset((count) => count + 1);
       fail(
         `Something went wrong while sending. Please try again, or email ${fallbackEmail}.`,
       );
     } catch {
+      setTurnstileReset((count) => count + 1);
       fail(
         `The message couldn't be sent — please check your connection, or email ${fallbackEmail}.`,
       );
@@ -219,6 +258,14 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
           </p>
         )}
       </div>
+
+      {turnstileSiteKey ? (
+        <TurnstileWidget
+          siteKey={turnstileSiteKey}
+          onToken={setTurnstileToken}
+          resetSignal={turnstileReset}
+        />
+      ) : null}
 
       <div className="flex flex-wrap items-center gap-4">
         <button

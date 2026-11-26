@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Theme variant
+   Tailwind v4 defaults `dark:` to the `prefers-color-scheme` media query.
+   The site drives theming from a `data-theme` attribute on <html> (set before
+   paint by an inline script in app/layout.tsx), so `dark:` is redefined here.
+   https://tailwindcss.com/docs/dark-mode
+   --------------------------------------------------------------------------- */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Semantic design tokens
+
+   Every colour, radius and shadow used by the site resolves through these
+   variables. Components never hard-code a hex value, which is what makes the
+   two themes consistent across all sections instead of per-component.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #f7f9fc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5fa;
+
+  /* Text */
+  --ink: #12213b;
+  --body: #52627a;
+
+  /* Accent — `accent` is for text/icons/focus rings, `accent-solid` for fills */
+  --accent: #2563eb;
+  --accent-solid: #2563eb;
+  --accent-solid-fg: #ffffff;
+  --accent-solid-hover: #1d4ed8;
+  --accent-tint: #e8f0fe;
+
+  /* Lines */
+  --line: #dce5f0;
+  --line-strong: #c2d1e4;
+
+  /* Status */
+  --danger: #b91c1c;
+  --success: #15803d;
+
+  /* Elevation (dark theme leans on borders instead of shadow) */
+  --shadow-card: 0 1px 2px 0 rgb(18 33 59 / 0.04),
+    0 8px 24px -12px rgb(18 33 59 / 0.1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #06111f;
+  --surface: #0f1e32;
+  --surface-alt: #0b1728;
+
+  --ink: #f1f5fc;
+  --body: #a5b4c8;
+
+  /* Lighter accent in dark mode: #2563EB only reaches ~3.7:1 on #06111F */
+  --accent: #60a5fa;
+  --accent-solid: #2563eb;
+  --accent-solid-fg: #ffffff;
+  --accent-solid-hover: #1d4ed8;
+  --accent-tint: #14294a;
+
+  --line: #1e3350;
+  --line-strong: #2a4467;
+
+  /* Status */
+  --danger: #f87171;
+  --success: #4ade80;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.45);
+}
+
+/* ---------------------------------------------------------------------------
+   Token -> utility mapping
+
+   `inline` is required because each token references another custom property.
+   Without it Tailwind resolves the value at :root and theme switching breaks.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-fg: var(--accent-solid-fg);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-tint: var(--accent-tint);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --shadow-card: var(--shadow-card);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Content column: `max-w-page` */
+  --container-page: 75rem;
+}
+
+@layer base {
+  html {
+    /* Keep anchor targets clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--body);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anchor targets sit below the sticky header on every browser. */
+  :target {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* A single, consistent, always-visible focus indicator for keyboard users.
+     No border-radius here — it would flatten the radius of pills and cards. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-solid-fg);
+  }
+
+  /* Smooth scrolling is an enhancement, never a requirement. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,539 @@
+/**
+ * Single source of truth for every piece of content on the site.
+ *
+ * Presentation components read from here and never hard-code copy, so the
+ * portfolio can be updated without touching section markup.
+ *
+ * Provenance of the facts below — nothing here is invented:
+ *  - github.com/rasel530 (profile: name, company, location, bio, avatar)
+ *  - github.com/rasel530/rasel530 (README: stack, selected work, experience)
+ *  - Contact details and the work-history timeline were supplied/confirmed
+ *    directly by Rasel Bepari.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Types                                                                      */
+/* -------------------------------------------------------------------------- */
+
+export type IconName =
+  | "layers"
+  | "briefcase"
+  | "globe"
+  | "users"
+  | "monitor"
+  | "server"
+  | "database"
+  | "shield"
+  | "search"
+  | "map"
+  | "hammer"
+  | "check"
+  | "rocket";
+
+export interface SocialLink {
+  /** Stable key, also used to pick the icon. */
+  id: "github" | "linkedin" | "email";
+  label: string;
+  href: string;
+}
+
+export interface Highlight {
+  id: string;
+  icon: IconName;
+  value: string;
+  label: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  icon: IconName;
+  title: string;
+  description: string;
+  items: string[];
+}
+
+export interface CaseStudy {
+  challenge: string;
+  approach: string;
+  solution: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  /** Short category label shown above the project name. */
+  category: string;
+  /** The business problem / intended outcome. */
+  description: string;
+  /** What Rasel actually did on the project. */
+  role: string;
+  tags: string[];
+  status: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** `true` when the asset is a real capture of the running product. */
+    isRealCapture: boolean;
+  };
+  liveUrl?: string;
+  sourceUrl?: string;
+  caseStudy?: CaseStudy;
+}
+
+export interface Experience {
+  id: string;
+  role: string;
+  company: string;
+  location?: string;
+  period: string;
+  current?: boolean;
+  summary: string;
+  highlights: string[];
+}
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  author: string;
+  title: string;
+}
+
+export interface WorkStep {
+  id: string;
+  icon: IconName;
+  step: string;
+  title: string;
+  description: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Profile                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export const profile = {
+  name: "Rasel Bepari",
+  /** Used for the monogram and the portrait fallback. */
+  initials: "RB",
+  designation: "Senior Software Engineer",
+  designationLong: "Senior Software Engineer & Full-Stack Web Developer",
+
+  /** Hero supporting copy, adapted from the introduction Rasel wrote himself. */
+  summary:
+    "I build full-stack software that businesses depend on day to day — point-of-sale, e-commerce, and the administration platforms behind them. The bar is practical: totals that reconcile, stock that stays consistent across concurrent registers, and systems you can watch after they ship.",
+
+  /** Published on github.com/rasel530, so it is safe to state as a fact. */
+  experienceSince: 2012,
+  availability: "Open to senior full-stack roles and consulting engagements.",
+
+  location: "Dhaka, Bangladesh",
+
+  /** Genuine avatar from Rasel's GitHub account — not a stock or AI portrait. */
+  portrait: {
+    src: "/images/rasel-bepari.jpg",
+    alt: "Portrait of Rasel Bepari, Senior Software Engineer and Full-Stack Web Developer.",
+    width: 460,
+    height: 460,
+  },
+} as const;
+
+/** Only verified, working URLs appear here. */
+export const socialLinks: SocialLink[] = [
+  { id: "github", label: "GitHub", href: "https://github.com/rasel530" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/rasel-bepari-910b7265",
+  },
+  { id: "email", label: "Email", href: "mailto:raselbepari88@gmail.com" },
+];
+
+export const contact = {
+  email: "raselbepari88@gmail.com",
+  /** Local Bangladeshi format as supplied; international form for dialling. */
+  phone: {
+    display: "+880 1914 287530",
+    href: "tel:+8801914287530",
+  },
+  location: "Dhaka, Bangladesh",
+  heading: "Let's build something meaningful together.",
+  intro:
+    "Have a project in mind, a question, or just want to say hello? I'm happy to talk about full-stack engineering opportunities, consulting, collaborations, or business application projects.",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+export interface NavLink {
+  id: string;
+  label: string;
+}
+
+export const navLinks: NavLink[] = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "contact", label: "Contact" },
+];
+
+/**
+ * Section ids in page order.
+ *
+ * Declared at module scope so the array identity is stable — the scroll-spy
+ * hook depends on it and would re-subscribe on every render otherwise.
+ */
+export const sectionIds: string[] = navLinks.map((link) => link.id);
+
+/* -------------------------------------------------------------------------- */
+/* Section 2 — Professional highlights                                        */
+/* -------------------------------------------------------------------------- */
+
+export const highlights: Highlight[] = [
+  { id: "years", icon: "layers", value: "12+", label: "Years Experience" },
+  { id: "projects", icon: "briefcase", value: "50+", label: "Projects Delivered" },
+  { id: "domains", icon: "globe", value: "10+", label: "Business Domains" },
+  { id: "leadership", icon: "users", value: "5+", label: "Team Leadership" },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Section 3 — About                                                          */
+/* -------------------------------------------------------------------------- */
+
+export const about = {
+  eyebrow: "About Me",
+  heading: "Turning ideas into dependable digital solutions.",
+  paragraphs: [
+    "I've been building for the web since 2012, and most of that work has been software a business runs on: point-of-sale terminals, e-commerce storefronts, and the administration platforms behind them. Today I work across two production stacks — PHP with Laravel, and TypeScript with React, Next.js and Node — taking projects end to end, from database schema and API design through to the interface.",
+    "A large part of that job is getting the unglamorous details right. Financial and reporting logic is computed from stored sale-time figures so tax, revenue, cost and due amounts reconcile. Multi-branch and multi-tenant systems are role-based and auditable. Hardware like ESC/POS thermal printers, barcode scanners and label printers is treated as part of the web flow rather than an afterthought.",
+    "Just as importantly, what ships is observable: structured logs, health checks, error tracking and rate limiting are part of the build, not a later phase. That's what makes a system one a business can depend on rather than merely launch.",
+  ],
+  points: [
+    {
+      id: "full-stack",
+      title: "Full-Stack Delivery",
+      description: "PHP/Laravel and TypeScript/Node, end to end.",
+    },
+    {
+      id: "financial",
+      title: "Financial & Reporting Logic",
+      description: "Totals computed from stored facts so figures reconcile.",
+    },
+    {
+      id: "multi-branch",
+      title: "Multi-Branch & Role-Based Systems",
+      description: "Multi-tenant data with RBAC and audit trails.",
+    },
+    {
+      id: "hardware",
+      title: "Hardware in the Web Flow",
+      description: "Thermal printing, barcode scanning, label printing.",
+    },
+    {
+      id: "production",
+      title: "Production Reliability",
+      description: "Logs, health checks, error tracking, rate limiting.",
+    },
+  ],
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Section 4 — Technical expertise                                            */
+/* -------------------------------------------------------------------------- */
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "frontend",
+    icon: "monitor",
+    title: "Frontend Engineering",
+    description: "Typed, accessible interfaces on the React and Blade stacks.",
+    items: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Blade",
+    ],
+  },
+  {
+    id: "backend",
+    icon: "server",
+    title: "Backend Engineering",
+    description: "Application and API design across two production stacks.",
+    items: [
+      "PHP 8.2+",
+      "Laravel 11 & 12",
+      "Node.js",
+      "Express 5",
+      "REST APIs",
+      "Laravel Sanctum",
+      "JWT / NextAuth",
+    ],
+  },
+  {
+    id: "data",
+    icon: "database",
+    title: "Databases & Data",
+    description: "Schema design and the reporting built on top of it.",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "Prisma ORM",
+      "Schema design",
+      "Query optimisation",
+    ],
+  },
+  {
+    id: "delivery",
+    icon: "shield",
+    title: "Engineering & Delivery",
+    description: "Getting software safely into production and keeping it there.",
+    items: [
+      "Git & GitHub",
+      "Docker",
+      "Vite",
+      "Testing & QA",
+      "Deployment",
+      "Production troubleshooting",
+    ],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Section 5 — Featured projects                                              */
+/* -------------------------------------------------------------------------- */
+
+export const projects: Project[] = [
+  {
+    id: "dstar-pos",
+    name: "D Star POS",
+    category: "Point-of-sale · Business operations",
+    description:
+      "A multi-branch cloud point-of-sale platform for restaurants and retail chains: catalog and branch inventory, checkout with shift-based cash-register control, purchases and suppliers, customer and supplier due, and barcode label printing. Reports such as profit & loss, tax and best-sellers are computed from stored sale-time figures so the numbers reconcile.",
+    role: "End-to-end ownership — schema, API, interface, hardware integration and monitoring.",
+    tags: ["Laravel 12", "Alpine.js 3", "Tailwind CSS v4", "PostgreSQL", "Vite"],
+    status: "Active development",
+    image: {
+      src: "/images/projects/dstar-pos.svg",
+      alt: "Stylised illustration representing the D Star POS register and reporting interface.",
+      width: 1200,
+      height: 750,
+      isRealCapture: false,
+    },
+    sourceUrl: "https://github.com/rasel530/dstar-cloud-pos",
+    caseStudy: {
+      challenge:
+        "Retail and restaurant chains need takings, stock and customer dues to agree across several branches and several cash registers working at the same time — the places where a business application usually starts to disagree with itself.",
+      approach:
+        "Model the domain around stored sale-time facts rather than recomputing from current prices, and treat the cash register as an explicit shift with its own controls. Keep branch and tenant boundaries in the data model itself, with role-based access on top.",
+      solution:
+        "A Laravel 12 application with branch and multi-tenant data, RBAC, purchases and suppliers, barcode label printing, and ESC/POS thermal receipts pushed through the web flow. Reporting is generated from persisted figures, and an in-app monitoring module covers health, error tracking and performance.",
+    },
+  },
+  {
+    id: "smart-technologies-b2c",
+    name: "Smart Technologies B2C Website",
+    category: "E-commerce · Redevelopment",
+    description:
+      "Redevelopment of the Smart Technologies Bangladesh B2C e-commerce platform. A typed Next.js storefront talks to a Node.js and Express API with Prisma and JWT authentication over PostgreSQL and Redis, orchestrated with Docker. Login, registration, profile and account flows were rebuilt and verified as part of the work.",
+    role: "Full-stack redevelopment of the storefront and account flows against a containerised API.",
+    tags: [
+      "Next.js 14",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+    ],
+    status: "Redevelopment",
+    image: {
+      src: "/images/projects/smart-technologies.svg",
+      alt: "Stylised illustration representing the Smart Technologies B2C storefront and API.",
+      width: 1200,
+      height: 750,
+      isRealCapture: false,
+    },
+    sourceUrl:
+      "https://github.com/rasel530/Smart-Technologies-Bangladesh-B2C-Website-Redevelopment",
+    caseStudy: {
+      challenge:
+        "An existing B2C e-commerce site needed a modern, type-safe stack and a trustworthy account experience, without discarding the business logic the storefront already relied on.",
+      approach:
+        "Separate a typed Next.js storefront from a Node API, share types across the boundary, and use Prisma over PostgreSQL with Redis caching. Keep JWT-based authentication explicit, and run the whole stack under Docker so environments match.",
+      solution:
+        "A Next.js 14 and React 18 storefront in TypeScript against an Express 5 API with Prisma, PostgreSQL, Redis and JWT authentication, containerised with Docker. Authentication, registration, profile and account flows were rebuilt and verified.",
+    },
+  },
+  {
+    id: "portfolio-platform",
+    name: "Portfolio Platform",
+    category: "Web platform · Content-managed",
+    description:
+      "A content-managed portfolio: a public single-page site plus an admin panel with full CRUD for profile, skills, experience, education and projects, and a contact inbox protected by a honeypot and rate limiting. Role-based access is enforced with Laravel Gates, and SEO plus header and footer content are managed from the admin UI.",
+    role: "Sole developer — public site, admin panel, authentication and hardening.",
+    tags: ["Laravel 11", "Blade", "MySQL"],
+    status: "Public source",
+    image: {
+      src: "/images/projects/portfolio-platform.svg",
+      alt: "Illustration: a content-managed portfolio with a public site and a role-based admin panel.",
+      width: 1200,
+      height: 750,
+      isRealCapture: false,
+    },
+    sourceUrl: "https://github.com/rasel530/rasel-portfolio",
+  },
+  {
+    id: "wc-bracket-predictor",
+    name: "2026 WC Bracket Predictor",
+    category: "Campaign app · Interactive",
+    description:
+      "A public World Cup 2026 prediction app built for a NETIS campaign: registration and login, group-stage picks, a knockout bracket builder, shareable predictions and a community leaderboard, with guidance in English and Bengali.",
+    role: "Sole developer — application, authentication and deployment.",
+    tags: ["TypeScript", "Next.js", "Vercel"],
+    status: "Live",
+    image: {
+      src: "/images/projects/wc-bracket-predictor.jpg",
+      alt: "Live NETIS World Cup 2026 predictor application showing its navigation and prediction prompt.",
+      width: 1200,
+      height: 750,
+      isRealCapture: true,
+    },
+    sourceUrl: "https://github.com/rasel530/2026-WC-Bracket-Predictor",
+    liveUrl: "https://2026-wc-bracket-predictor.vercel.app",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Section 6 — Professional experience                                        */
+/* -------------------------------------------------------------------------- */
+
+export const experience: Experience[] = [
+  {
+    id: "smart-technologies",
+    role: "Senior Software Engineer",
+    company: "Smart Technologies (BD) Ltd.",
+    location: "Dhaka, Bangladesh",
+    period: "2021 — Present",
+    current: true,
+    summary:
+      "Full-stack engineering across the company's product line, including the redevelopment of its B2C e-commerce platform.",
+    highlights: [
+      "Led architecture and implementation for full-stack Laravel and TypeScript/Node projects.",
+      "Redeveloped the B2C e-commerce platform: a typed Next.js storefront against an Express and Prisma API over PostgreSQL and Redis, orchestrated with Docker.",
+      "Rebuilt and verified authentication, registration, profile and account flows.",
+      "Coordinated delivery, reviewed code, and supported other developers on shared standards.",
+    ],
+  },
+  {
+    id: "d-star-trading",
+    role: "Software Engineer",
+    company: "D Star Trading",
+    location: "Dhaka, Bangladesh",
+    period: "2017 — 2021",
+    summary:
+      "Business application development, most notably the point-of-sale and inventory platform used across branches.",
+    highlights: [
+      "Built the POS and inventory system: multi-branch catalog, shift-based cash-register control, purchases, suppliers and due tracking.",
+      "Implemented reporting for profit & loss, tax and best-sellers, computed from stored sale-time figures.",
+      "Integrated ESC/POS thermal receipts, barcode scanning and label printing into the web flow.",
+      "Improved system performance and day-to-day usability for branch staff.",
+    ],
+  },
+  {
+    id: "early-career",
+    role: "Junior Web Developer",
+    company: "Various Companies",
+    period: "2013 — 2017",
+    summary:
+      "Foundation years across web development, maintenance and delivery support.",
+    highlights: [
+      "Developed and maintained websites and internal tools across the PHP and JavaScript ecosystems.",
+      "Handled production bug fixes and small feature work.",
+      "Supported senior developers and contributed to project delivery.",
+    ],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Section 7 — Testimonials (with an honest fallback)                         */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Genuine feedback, confirmed by Rasel for publication. If this array is ever
+ * emptied, the section automatically renders `howIWork` instead — see
+ * components/sections/testimonials-section.tsx.
+ */
+export const testimonials: Testimonial[] = [
+  {
+    id: "ahamed-khan",
+    quote:
+      "Rasel is a talented developer with a strong work ethic. He delivered our project on time and exceeded expectations.",
+    author: "Ahamed Khan",
+    title: "CEO, D Star Trading",
+  },
+  {
+    id: "shishir-rahman",
+    quote:
+      "His problem-solving skills and leadership are exceptional. A valuable team member.",
+    author: "Shishir Rahman",
+    title: "Product Manager, SmartBD",
+  },
+  {
+    id: "fahim-ahmed",
+    quote:
+      "Always professional, reliable and committed to delivering high-quality work.",
+    author: "Fahim Ahmed",
+    title: "CTO, Business Solutions",
+  },
+];
+
+/** Rendered in place of testimony when no testimonials are available. */
+export const howIWork: WorkStep[] = [
+  {
+    id: "understand",
+    icon: "search",
+    step: "01",
+    title: "Understand",
+    description: "Clarify the requirements, the constraints and the business problem.",
+  },
+  {
+    id: "plan",
+    icon: "map",
+    step: "02",
+    title: "Plan",
+    description: "Define scope, architecture and implementation priorities.",
+  },
+  {
+    id: "build",
+    icon: "hammer",
+    step: "03",
+    title: "Build",
+    description: "Develop maintainable, well-structured software.",
+  },
+  {
+    id: "verify",
+    icon: "check",
+    step: "04",
+    title: "Verify",
+    description: "Test critical functionality and resolve defects.",
+  },
+  {
+    id: "deliver",
+    icon: "rocket",
+    step: "05",
+    title: "Deliver",
+    description: "Deploy, document and improve the solution.",
+  },
+];

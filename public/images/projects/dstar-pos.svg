@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750"
+     role="img" aria-label="Illustration: point-of-sale register flow with reporting">
+  <defs>
+    <linearGradient id="posBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1728" />
+      <stop offset="1" stop-color="#06111F" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#posBg)" />
+
+  <!-- faint grid -->
+  <g opacity="0.16" stroke="#1E3350" stroke-width="1">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200" />
+    <path d="M150 0V750M300 0V750M450 0V750M600 0V750M750 0V750M900 0V750M1050 0V750" />
+  </g>
+
+  <!-- register panel -->
+  <rect x="88" y="132" width="560" height="486" rx="22" fill="#0F1E32" stroke="#1E3350" stroke-width="2" />
+  <rect x="88" y="132" width="560" height="58" rx="22" fill="#12233B" />
+  <rect x="88" y="168" width="560" height="22" fill="#12233B" />
+  <circle cx="124" cy="161" r="6" fill="#3B82F6" />
+  <circle cx="148" cy="161" r="6" fill="#2A4467" />
+  <circle cx="172" cy="161" r="6" fill="#2A4467" />
+
+  <!-- line items -->
+  <g fill="#2A4467">
+    <rect x="128" y="232" width="300" height="12" rx="6" />
+    <rect x="128" y="266" width="220" height="12" rx="6" />
+    <rect x="128" y="300" width="264" height="12" rx="6" />
+    <rect x="128" y="334" width="180" height="12" rx="6" />
+  </g>
+  <g fill="#3B82F6" opacity="0.85">
+    <rect x="520" y="232" width="88" height="12" rx="6" />
+    <rect x="540" y="266" width="68" height="12" rx="6" />
+    <rect x="524" y="300" width="84" height="12" rx="6" />
+    <rect x="560" y="334" width="48" height="12" rx="6" />
+  </g>
+
+  <!-- total rule -->
+  <rect x="128" y="386" width="480" height="2" fill="#1E3350" />
+  <rect x="128" y="412" width="120" height="14" rx="7" fill="#A5B4C8" opacity="0.55" />
+  <rect x="500" y="410" width="108" height="18" rx="9" fill="#3B82F6" />
+
+  <!-- keypad -->
+  <g fill="#12233B" stroke="#1E3350" stroke-width="1.5">
+    <rect x="128" y="470" width="150" height="52" rx="10" />
+    <rect x="292" y="470" width="150" height="52" rx="10" />
+    <rect x="456" y="470" width="152" height="52" rx="10" />
+    <rect x="128" y="536" width="150" height="52" rx="10" />
+    <rect x="292" y="536" width="150" height="52" rx="10" />
+  </g>
+  <rect x="456" y="536" width="152" height="52" rx="10" fill="#2563EB" />
+
+  <!-- receipt strip -->
+  <path d="M712 118h330v520h-330z" fill="#0B1728" stroke="#1E3350" stroke-width="2" />
+  <g fill="#2A4467">
+    <rect x="748" y="166" width="258" height="10" rx="5" />
+    <rect x="748" y="196" width="180" height="10" rx="5" />
+    <rect x="748" y="226" width="222" height="10" rx="5" />
+    <rect x="748" y="256" width="150" height="10" rx="5" />
+  </g>
+  <rect x="748" y="296" width="258" height="2" fill="#1E3350" />
+  <g fill="#A5B4C8" opacity="0.5">
+    <rect x="748" y="322" width="120" height="10" rx="5" />
+    <rect x="886" y="322" width="120" height="10" rx="5" />
+    <rect x="748" y="352" width="96" height="10" rx="5" />
+    <rect x="910" y="352" width="96" height="10" rx="5" />
+  </g>
+
+  <!-- bar chart -->
+  <g fill="#3B82F6">
+    <rect x="748" y="486" width="38" height="92" rx="6" opacity="0.45" />
+    <rect x="800" y="446" width="38" height="132" rx="6" opacity="0.65" />
+    <rect x="852" y="410" width="38" height="168" rx="6" opacity="0.85" />
+    <rect x="904" y="462" width="38" height="116" rx="6" opacity="0.55" />
+    <rect x="956" y="430" width="38" height="148" rx="6" opacity="0.75" />
+  </g>
+  <rect x="748" y="592" width="246" height="2" fill="#1E3350" />
+
+  <!-- accent marker -->
+  <rect x="88" y="664" width="72" height="5" rx="2.5" fill="#3B82F6" />
+</svg>

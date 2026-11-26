@@ -206,8 +206,13 @@ default Vercel preset works as-is.
 `scripts/verify.mjs` is an optional Playwright harness that drives a running
 production build and asserts on real DOM state — layout at eight viewports,
 section order, anchors, images, theme switching and persistence, mobile menu
-behaviour, skip link, form labelling, and the contact form's honest
-not-configured fallback.
+behaviour, skip link, form labelling, and contact form validation and
+submission. The submission check judges the UI against the endpoint's actual
+HTTP status, so it passes only when delivery genuinely succeeded (`200`) or the
+not-configured fallback was shown honestly (`503`).
+
+> **Side effect:** when `RESEND_API_KEY` is configured, the contact-form check
+> sends **one real email** to `CONTACT_TO_EMAIL` on every run.
 
 Playwright is deliberately **not** a project dependency; install it only if you
 want to run the harness:

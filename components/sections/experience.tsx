@@ -48,13 +48,19 @@ export function ExperienceSection() {
 
               <p className="mt-1 text-sm font-medium text-accent">
                 {job.company}
-                {job.location ? (
+                {job.department ? (
                   <span className="font-normal text-body">
                     {" "}
-                    · {job.location}
+                    · {job.department}
                   </span>
                 ) : null}
               </p>
+
+              {job.location ? (
+                <p className="mt-1 text-xs leading-relaxed text-body">
+                  {job.location}
+                </p>
+              ) : null}
 
               <p className="mt-3 text-sm leading-relaxed text-body">
                 {job.summary}

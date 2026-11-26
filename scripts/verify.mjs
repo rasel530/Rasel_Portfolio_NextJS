@@ -3,8 +3,11 @@
  *
  * Drives a running production build through every required viewport and
  * exercises the interactive behaviour (theme toggle + persistence, mobile
- * navigation, contact form validation and its not-configured fallback),
- * asserting on real DOM state rather than eyeballing screenshots.
+ * navigation, contact form validation and submission), asserting on real DOM
+ * state rather than eyeballing screenshots.
+ *
+ * Side effect: if RESEND_API_KEY is configured, the contact-form check sends
+ * ONE REAL EMAIL to CONTACT_TO_EMAIL on every run.
  *
  * Optional dev tool — it is NOT part of the build and Playwright is not a
  * project dependency. To use it:
@@ -406,7 +409,19 @@ async function main() {
     if (focusedName === "name") pass("focus moved to first invalid field");
     else fail("focus moved to first invalid field", String(focusedName));
 
-    // Valid submission must report the honest not-configured fallback.
+    // Valid submission. The endpoint either delivers (a mail provider is
+    // configured) or reports the honest not-configured fallback. The outcome is
+    // judged against the real HTTP status, so a message claiming success while
+    // the API returned anything other than 200 can never pass.
+    //
+    // NOTE: when RESEND_API_KEY is set this sends ONE REAL EMAIL per run.
+    const apiStatuses = [];
+    page.on("response", (response) => {
+      if (response.url().includes("/api/contact")) {
+        apiStatuses.push(response.status());
+      }
+    });
+
     await page.fill('#contact input[name="name"]', "Verification Bot");
     await page.fill('#contact input[name="email"]', "verify@example.com");
     await page.fill(
@@ -414,20 +429,30 @@ async function main() {
       "This is an automated verification message checking the contact endpoint.",
     );
     await page.locator("#contact button[type=submit]").click();
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(4000);
 
     const afterSubmitText = await page
       .locator('#contact [role="status"]')
       .innerText();
-    if (/can't send messages yet|email raselbepari88@gmail.com/i.test(afterSubmitText)) {
-      pass(
-        "form reports not-configured honestly (no false success)",
-        afterSubmitText.replace(/\s+/g, " ").slice(0, 90),
+    const apiStatus = apiStatuses.at(-1);
+    const claimedSent = /thanks/i.test(afterSubmitText);
+    const reportedFallback =
+      /can't send messages yet|email raselbepari88@gmail.com/i.test(
+        afterSubmitText,
       );
-    } else if (/thanks/i.test(afterSubmitText)) {
-      fail("form claimed success without a configured provider", afterSubmitText);
+    const shown = afterSubmitText.replace(/\s+/g, " ").slice(0, 90);
+
+    if (apiStatus === 200 && claimedSent) {
+      pass("valid submission delivered by the configured provider", "API 200");
+    } else if (apiStatus === 503 && reportedFallback) {
+      pass("form reports not-configured honestly (no false success)", "API 503");
+    } else if (apiStatus === 502) {
+      fail("provider rejected the send", `API 502 :: ${shown}`);
     } else {
-      fail("form fallback message unexpected", afterSubmitText || "(empty)");
+      fail(
+        "submission outcome inconsistent with the API status",
+        `API ${apiStatus} :: ${shown}`,
+      );
     }
 
     await context.close();

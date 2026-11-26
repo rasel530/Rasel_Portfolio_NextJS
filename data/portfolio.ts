@@ -86,6 +86,7 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
+  department?: string;
   location?: string;
   period: string;
   current?: boolean;
@@ -419,50 +420,97 @@ export const projects: Project[] = [
 /* Section 6 — Professional experience                                        */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Work history supplied directly by Rasel Bepari, most recent first.
+ * Employers, designations, departments, dates and locations are his own
+ * records — none of it is inferred.
+ */
 export const experience: Experience[] = [
   {
-    id: "smart-technologies",
-    role: "Senior Software Engineer",
+    id: "smart-technologies-manager",
+    role: "Website Design, Development & Monitoring Manager",
     company: "Smart Technologies (BD) Ltd.",
-    location: "Dhaka, Bangladesh",
-    period: "2021 — Present",
+    department: "Media & Marketing",
+    location:
+      "Jahir Smart Tower, 205/1 & 205/1/A, West Kafrul, Begum Rokeya Sharani, Taltola, Dhaka-1207",
+    period: "Oct 2023 — Present",
     current: true,
     summary:
-      "Full-stack engineering across the company's product line, including the redevelopment of its B2C e-commerce platform.",
+      "Managing website design, development and monitoring across the group, covering the core sites and every sister concern.",
     highlights: [
-      "Led architecture and implementation for full-stack Laravel and TypeScript/Node projects.",
-      "Redeveloped the B2C e-commerce platform: a typed Next.js storefront against an Express and Prisma API over PostgreSQL and Redis, orchestrated with Docker.",
-      "Rebuilt and verified authentication, registration, profile and account flows.",
-      "Coordinated delivery, reviewed code, and supported other developers on shared standards.",
+      "Design, development and maintenance of static, dynamic and e-commerce websites.",
+      "Design, development and maintenance of all sister-concern websites.",
+      "Handling the mail server and the web server.",
+      "E-commerce associate responsibilities alongside the core role.",
     ],
   },
   {
-    id: "d-star-trading",
-    role: "Software Engineer",
-    company: "D Star Trading",
-    location: "Dhaka, Bangladesh",
-    period: "2017 — 2021",
+    id: "walton-digi-tech",
+    role: "Website Monitoring Manager",
+    company: "Walton Digi-Tech Industries Ltd.",
+    department: "IT",
+    location:
+      "Plot-1088, Block-I, Sabrina Sobhan Road, P.O. Khilkhet, P.S. Vatara, Bashundhara R/A, Dhaka-1229",
+    period: "Jan 2022 — Sep 2023",
     summary:
-      "Business application development, most notably the point-of-sale and inventory platform used across branches.",
+      "Led website design and development monitoring, with team lead and project management duties across e-commerce operations.",
     highlights: [
-      "Built the POS and inventory system: multi-branch catalog, shift-based cash-register control, purchases, suppliers and due tracking.",
-      "Implemented reporting for profit & loss, tax and best-sellers, computed from stored sale-time figures.",
-      "Integrated ESC/POS thermal receipts, barcode scanning and label printing into the web flow.",
-      "Improved system performance and day-to-day usability for branch staff.",
+      "Monitored website design and development; team lead and project manager.",
+      "Ran e-commerce operations.",
+      "Coordinated across management, QC, UI/UX, SEO and content writing.",
     ],
   },
   {
-    id: "early-career",
-    role: "Junior Web Developer",
-    company: "Various Companies",
-    period: "2013 — 2017",
+    id: "smart-technologies-senior",
+    role: "Senior Web Developer",
+    company: "Smart Technologies (BD) Ltd.",
+    department: "Software Development",
+    location:
+      "Jahir Smart Tower, 205/1 & 205/1/A, West Kafrul, Begum Rokeya Sharani, Taltola, Dhaka-1207",
+    period: "Feb 2016 — Dec 2021",
     summary:
-      "Foundation years across web development, maintenance and delivery support.",
+      "Website design, development and maintenance across the group and its sister concerns.",
     highlights: [
-      "Developed and maintained websites and internal tools across the PHP and JavaScript ecosystems.",
-      "Handled production bug fixes and small feature work.",
-      "Supported senior developers and contributed to project delivery.",
+      "Design, development and maintenance of static, dynamic and e-commerce websites.",
+      "Design, development and maintenance of all sister-concern websites.",
+      "Handling the mail server and the web server.",
+      "E-commerce associate responsibilities alongside the core role.",
     ],
+  },
+  {
+    id: "my-company",
+    role: "Web Design and Developer",
+    company: "MY Company Limited",
+    department: "Software Engineer",
+    location: "House 37, Flat D1, Road 27, Block A, Banani, Dhaka-1213",
+    period: "Nov 2014 — Jan 2016",
+    summary:
+      "Web application and website design and development, alongside graphic design.",
+    highlights: [
+      "Web application design and development.",
+      "Website design and development.",
+      "Graphic design.",
+    ],
+  },
+  {
+    id: "jence-bangladesh",
+    role: "Web Application Engineer",
+    company: "Jence Bangladesh",
+    department: "Software",
+    location: "12 Kolabagan, 1st Lane, Dhaka-1205",
+    period: "Jan 2014 — Oct 2014",
+    summary: "Web development and web design, alongside graphic design.",
+    highlights: ["Web development and web design.", "Graphic design."],
+  },
+  {
+    id: "annanovas-it",
+    role: "Web Developer",
+    company: "AnnaNovas IT",
+    department: "Web Design & Development",
+    location: "Flat B2, House 27, Road 9A, Dhanmondi, Dhaka-1209",
+    period: "Mar 2012 — Dec 2012",
+    summary: "Web design and development, and IT-related services.",
+    highlights: ["Web design and development.", "IT-related services."],
   },
 ];
 

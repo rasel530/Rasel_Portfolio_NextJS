@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Section } from "@/components/ui/section";
 import { SocialLinks } from "@/components/ui/social-links";
 import { contact } from "@/data/portfolio";
+import { getTurnstileSiteKey } from "@/lib/turnstile";
 
 /**
  * Section 8 — Contact.
@@ -95,7 +96,7 @@ export function ContactSection() {
           <div className="mt-6">
             <ContactForm
               fallbackEmail={contact.email}
-              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+              turnstileSiteKey={getTurnstileSiteKey()}
             />
           </div>
         </div>

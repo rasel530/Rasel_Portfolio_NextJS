@@ -23,8 +23,39 @@ const SITEVERIFY_URL =
 /** Cloudflare rejects longer tokens outright; checked before the network call. */
 const MAX_TOKEN_LENGTH = 2048;
 
+/**
+ * The public site key, but only when verification is genuinely active.
+ *
+ * Turnstile needs both keys to work, and each half on its own breaks something:
+ *
+ *  - secret only  → no widget renders, so every submission carries an empty
+ *                   token and the server rejects all of them (form dead).
+ *  - site key only → the widget renders but the server never verifies it, so
+ *                   the visitor is challenged while nothing is actually
+ *                   enforced (false sense of security).
+ *
+ * Treating a partial configuration as "off" avoids both, and a warning names
+ * the missing variable so the mistake is not silent.
+ */
+export function getTurnstileSiteKey(): string | undefined {
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
+
+  if (siteKey && secret) return siteKey;
+
+  if (siteKey || secret) {
+    console.warn(
+      `[turnstile] Bot verification is DISABLED: ${
+        siteKey ? "TURNSTILE_SECRET_KEY" : "NEXT_PUBLIC_TURNSTILE_SITE_KEY"
+      } is missing. Set both keys to enable it.`,
+    );
+  }
+
+  return undefined;
+}
+
 export function isTurnstileConfigured(): boolean {
-  return Boolean(process.env.TURNSTILE_SECRET_KEY);
+  return getTurnstileSiteKey() !== undefined;
 }
 
 /** Best-effort client IP for the `remoteip` hint. Optional, never required. */

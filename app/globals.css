@@ -46,6 +46,10 @@
   /* Elevation (dark theme leans on borders instead of shadow) */
   --shadow-card: 0 1px 2px 0 rgb(18 33 59 / 0.04),
     0 8px 24px -12px rgb(18 33 59 / 0.1);
+
+  --glow: rgb(37 99 235 / 0.22);
+  --glow-pink: rgb(219 39 119 / 0.2);
+  --grid-line: rgb(37 99 235 / 0.06);
 }
 
 [data-theme="dark"] {
@@ -73,6 +77,11 @@
   --success: #4ade80;
 
   --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.45);
+
+  /* Neon glow used by the hero, the orb and focused cards. */
+  --glow: rgb(96 165 250 / 0.45);
+  --glow-pink: rgb(225 29 136 / 0.45);
+  --grid-line: rgb(96 165 250 / 0.07);
 }
 
 /* ---------------------------------------------------------------------------
@@ -170,5 +179,104 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+   Every animation is decorative. Content is fully readable with motion off,
+   and the reduced-motion block above collapses them to a single frame.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Scroll reveal: starts hidden, the observer adds `is-visible`. Content is
+     visible by default so nothing depends on JavaScript to be readable. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Neon headline text. */
+  .neon-text {
+    text-shadow:
+      0 0 12px var(--glow),
+      0 0 30px var(--glow);
+  }
+
+  /* Blinking caret for the typewriter line. */
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .caret {
+      animation: caret-blink 1s steps(1) infinite;
+    }
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Orbiting tech chips around the hero orb. */
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit {
+      animation: orbit-spin 28s linear infinite;
+    }
+    .orbit-chip {
+      animation: orbit-counter 28s linear infinite;
+    }
+    .orb-float {
+      animation: orb-float 6s ease-in-out infinite;
+    }
+  }
+  @keyframes orbit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes orbit-counter {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes orb-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  /* Background grid for the hero. Static: it adds depth without motion cost. */
+  .hero-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 75%);
   }
 }

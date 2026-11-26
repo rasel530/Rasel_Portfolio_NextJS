@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { SocialLinks } from "@/components/ui/social-links";
+import { Wordmark } from "@/components/ui/wordmark";
 import { navLinks, profile } from "@/data/portfolio";
 
 /**
@@ -25,22 +26,8 @@ export async function SiteFooter() {
       <div className="mx-auto w-full max-w-page px-5 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-xs">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-accent-tint text-xs font-bold tracking-wide text-accent"
-              >
-                {profile.initials}
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-sm font-semibold text-ink">
-                  {profile.name}
-                </span>
-                <span className="text-[11px] text-body">
-                  {profile.designation}
-                </span>
-              </span>
-            </div>
+            <Wordmark />
+            <p className="mt-1 text-[11px] text-body">{profile.designation}</p>
             <p className="mt-4 text-sm leading-relaxed text-body">
               Building dependable web applications for businesses since{" "}
               {profile.experienceSince}.

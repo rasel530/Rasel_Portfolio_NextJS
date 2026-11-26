@@ -1,3 +1,5 @@
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+
 /**
  * A restrained technical visual for the About section.
  *
@@ -15,29 +17,35 @@ const layers = [
 
 export function StackVisual() {
   return (
-    <figure className="rounded-xl border border-line bg-surface p-5 shadow-card">
-      <figcaption className="text-xs font-semibold uppercase tracking-[0.18em] text-body">
-        Production stacks
-      </figcaption>
+    <RevealOnScroll className="h-full">
+      <figure className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-5 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+        />
+        <figcaption className="relative text-xs font-semibold uppercase tracking-[0.18em] text-body">
+          Production stacks
+        </figcaption>
 
-      <div className="mt-4 flex flex-col">
-        {layers.map((layer, index) => (
-          <div key={layer.id}>
-            <div className="rounded-lg border border-line bg-surface-alt px-4 py-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-body">
-                {layer.role}
-              </p>
-              <p className="mt-1 font-mono text-sm text-ink">{layer.stack}</p>
+        <div className="relative mt-4 flex flex-col">
+          {layers.map((layer, index) => (
+            <div key={layer.id}>
+              <div className="rounded-lg border border-line bg-surface-alt px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-body">
+                  {layer.role}
+                </p>
+                <p className="mt-1 font-mono text-sm text-ink">{layer.stack}</p>
+              </div>
+              {index < layers.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="mx-auto block h-4 w-px bg-line-strong"
+                />
+              )}
             </div>
-            {index < layers.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="mx-auto block h-4 w-px bg-line-strong"
-              />
-            )}
-          </div>
-        ))}
-      </div>
-    </figure>
+          ))}
+        </div>
+      </figure>
+    </RevealOnScroll>
   );
 }

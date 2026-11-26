@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { Section } from "@/components/ui/section";
 import { projects, socialLinks } from "@/data/portfolio";
 
@@ -35,7 +36,8 @@ export function ProjectsSection() {
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <li key={project.id} className="flex">
-            <article className="flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card">
+            <RevealOnScroll className="flex w-full">
+            <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/70 shadow-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_36px_var(--glow)]">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-alt">
                 <Image
                   src={project.image.src}
@@ -151,6 +153,7 @@ export function ProjectsSection() {
                 </div>
               </div>
             </article>
+            </RevealOnScroll>
           </li>
         ))}
       </ul>

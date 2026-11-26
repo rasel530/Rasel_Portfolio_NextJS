@@ -130,6 +130,13 @@ export const profile = {
   experienceSince: 2012,
   availability: "Open to senior full-stack roles and consulting engagements.",
 
+  /** Rotating hero descriptors. Each one names a real area of his work. */
+  roles: [
+    "point-of-sale platforms.",
+    "e-commerce storefronts.",
+    "administration systems.",
+  ],
+
   location: "Dhaka, Bangladesh",
 
   /** Genuine avatar from Rasel's GitHub account — not a stock or AI portrait. */
@@ -380,7 +387,7 @@ export const projects: Project[] = [
     status: "In development",
     image: {
       src: "/images/projects/portfolio-platform.jpg",
-      alt: "This portfolio site: hero section with the portrait card, primary actions and social links.",
+      alt: "This portfolio site: hero section with the RASEL.DEV wordmark, headline, portrait and orbiting technology chips.",
       width: 1200,
       height: 750,
       isRealCapture: true,

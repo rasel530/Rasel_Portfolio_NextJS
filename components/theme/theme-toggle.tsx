@@ -28,7 +28,7 @@ function getSnapshot(): Theme {
 
 /** Must match what the server rendered so hydration agrees. */
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 function applyTheme(next: Theme) {

@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { Section } from "@/components/ui/section";
 import { SocialLinks } from "@/components/ui/social-links";
 import { contact } from "@/data/portfolio";
@@ -85,21 +86,27 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <h3 className="text-base font-semibold text-ink">
-            Send a message
-          </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-body">
-            Fields marked as required must be completed. Your details are only
-            used to reply to you.
-          </p>
-          <div className="mt-6">
-            <ContactForm
-              fallbackEmail={contact.email}
-              turnstileSiteKey={getTurnstileSiteKey()}
+        <RevealOnScroll className="h-full">
+          <div className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)] sm:p-8">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
             />
+            <h3 className="relative text-base font-semibold text-ink">
+              Send a message
+            </h3>
+            <p className="relative mt-1.5 text-sm leading-relaxed text-body">
+              Fields marked as required must be completed. Your details are only
+              used to reply to you.
+            </p>
+            <div className="relative mt-6">
+              <ContactForm
+                fallbackEmail={contact.email}
+                turnstileSiteKey={getTurnstileSiteKey()}
+              />
+            </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
     </Section>
   );

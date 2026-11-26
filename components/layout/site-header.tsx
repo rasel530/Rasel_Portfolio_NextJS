@@ -1,6 +1,7 @@
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Wordmark } from "@/components/ui/wordmark";
 import { profile } from "@/data/portfolio";
 
 /**
@@ -18,23 +19,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-3 px-5 sm:gap-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex min-w-0 items-center gap-2.5 rounded-lg"
+          className="flex min-w-0 items-center rounded-lg"
           aria-label={`${profile.name} — back to top`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-accent-tint text-xs font-bold tracking-wide text-accent"
-          >
-            {profile.initials}
-          </span>
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-sm font-semibold text-ink">
-              {profile.name}
-            </span>
-            <span className="hidden truncate text-[11px] text-body min-[360px]:block">
-              {profile.designation}
-            </span>
-          </span>
+          <Wordmark />
         </a>
 
         <DesktopNav />

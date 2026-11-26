@@ -1,5 +1,6 @@
 import { Quote } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { Section } from "@/components/ui/section";
 import { howIWork, testimonials } from "@/data/portfolio";
 
@@ -35,36 +36,42 @@ export function TestimonialsSection() {
     >
       {hasTestimonials ? (
         <ul className="grid gap-5 lg:grid-cols-3">
-          {testimonials.map((item) => (
+          {testimonials.map((item, index) => (
             <li key={item.id} className="flex">
-              <figure className="flex w-full flex-col rounded-xl border border-line bg-surface p-6 shadow-card">
-                <Quote
-                  className="h-5 w-5 text-accent"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <blockquote className="mt-4 flex-1">
-                  <p className="text-sm leading-relaxed text-body">
-                    {item.quote}
-                  </p>
-                </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-4">
+              <RevealOnScroll delay={index * 90} className="flex w-full">
+                <figure className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)]">
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-accent-tint text-[11px] font-bold tracking-wide text-accent"
-                  >
-                    {initialsOf(item.author)}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-medium text-ink">
-                      {item.author}
+                    className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <Quote
+                    className="relative h-5 w-5 text-accent"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                  <blockquote className="relative mt-4 flex-1">
+                    <p className="text-sm leading-relaxed text-body">
+                      {item.quote}
+                    </p>
+                  </blockquote>
+                  <figcaption className="relative mt-6 flex items-center gap-3 border-t border-line pt-4">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-accent-tint text-[11px] font-bold tracking-wide text-accent"
+                    >
+                      {initialsOf(item.author)}
                     </span>
-                    <span className="block text-xs text-body">
-                      {item.title}
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium text-ink">
+                        {item.author}
+                      </span>
+                      <span className="block text-xs text-body">
+                        {item.title}
+                      </span>
                     </span>
-                  </span>
-                </figcaption>
-              </figure>
+                  </figcaption>
+                </figure>
+              </RevealOnScroll>
             </li>
           ))}
         </ul>

@@ -233,5 +233,7 @@ viewports (320 / 375 / 390 / 430 / 768 / 1024 / 1280 / 1536), including no
 horizontal overflow at any width, all images rendering, no console errors, and
 the theme, navigation and contact-form checks above.
 
-`scripts/generate-assets.py` is the one-off Pillow script that generated the
-placeholder project illustrations and the OG image.
+`scripts/generate-assets.py` is the one-off Pillow script that produced the OG
+image and the early placeholder project illustrations. All four project images
+are now real captures of the running products, so the illustrations it generated
+for those have been removed.

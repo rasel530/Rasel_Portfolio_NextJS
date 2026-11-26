@@ -372,20 +372,19 @@ export const projects: Project[] = [
   {
     id: "portfolio-platform",
     name: "Portfolio Platform",
-    category: "Web platform · Content-managed",
+    category: "Web platform · Portfolio",
     description:
-      "A content-managed portfolio: a public single-page site plus an admin panel with full CRUD for profile, skills, experience, education and projects, and a contact inbox protected by a honeypot and rate limiting. Role-based access is enforced with Laravel Gates, and SEO plus header and footer content are managed from the admin UI.",
-    role: "Sole developer — public site, admin panel, authentication and hardening.",
-    tags: ["Laravel 11", "Blade", "MySQL"],
-    status: "Public source",
+      "This site: a single-page portfolio built as a statically rendered Next.js app. Eight sections in one scrolling page, a light and dark theme that persists without a flash of the wrong theme, and a contact form validated on the server that delivers by email. Layout, design tokens and components are hand-built on Tailwind CSS 4 rather than a UI kit.",
+    role: "Sole developer — design, implementation, accessibility and verification.",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"],
+    status: "In development",
     image: {
-      src: "/images/projects/portfolio-platform.svg",
-      alt: "Illustration: a content-managed portfolio with a public site and a role-based admin panel.",
+      src: "/images/projects/portfolio-platform.jpg",
+      alt: "This portfolio site: hero section with the portrait card, primary actions and social links.",
       width: 1200,
       height: 750,
-      isRealCapture: false,
+      isRealCapture: true,
     },
-    sourceUrl: "https://github.com/rasel530/rasel-portfolio",
   },
   {
     id: "wc-bracket-predictor",

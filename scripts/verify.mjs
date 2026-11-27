@@ -430,16 +430,24 @@ async function main() {
     else fail("focus moved to first invalid field", String(focusedName));
 
     // Valid submission. The endpoint either delivers (a mail provider is
-    // configured) or reports the honest not-configured fallback. The outcome is
-    // judged against the real HTTP status, so a message claiming success while
-    // the API returned anything other than 200 can never pass.
+    // configured), reports the honest not-configured fallback, or — when
+    // Cloudflare Turnstile is enabled — rejects the tokenless automated
+    // submission. The outcome is judged against the real HTTP status, so a
+    // message claiming success while the API returned anything other than 200
+    // can never pass.
     //
-    // NOTE: when RESEND_API_KEY is set this sends ONE REAL EMAIL per run.
-    const apiStatuses = [];
-    page.on("response", (response) => {
-      if (response.url().includes("/api/contact")) {
-        apiStatuses.push(response.status());
+    // NOTE: with RESEND_API_KEY set and Turnstile disabled this sends ONE REAL
+    // EMAIL per run. With Turnstile enabled the request is rejected instead.
+    const apiResults = [];
+    page.on("response", async (response) => {
+      if (!response.url().includes("/api/contact")) return;
+      let body = "";
+      try {
+        body = await response.text();
+      } catch {
+        // Body unavailable; the status alone is still meaningful.
       }
+      apiResults.push({ status: response.status(), body });
     });
 
     await page.fill('#contact input[name="name"]', "Verification Bot");
@@ -454,7 +462,12 @@ async function main() {
     const afterSubmitText = await page
       .locator('#contact [role="status"]')
       .innerText();
-    const apiStatus = apiStatuses.at(-1);
+    const last = apiResults.at(-1);
+    const apiStatus = last?.status;
+    const captchaRejected = last?.body?.includes("captcha_failed") ?? false;
+    const captchaBlockedClientSide = /complete the verification/i.test(
+      afterSubmitText,
+    );
     const claimedSent = /thanks/i.test(afterSubmitText);
     const reportedFallback =
       /can't send messages yet|email raselbepari88@gmail.com/i.test(
@@ -464,6 +477,19 @@ async function main() {
 
     if (apiStatus === 200 && claimedSent) {
       pass("valid submission delivered by the configured provider", "API 200");
+    } else if (captchaBlockedClientSide) {
+      // Turnstile is enabled and no token was obtained, so the form refuses
+      // to send at all — which is the intended behaviour for a bot.
+      pass(
+        "bot verification enforced (form blocks until the check passes)",
+        "no request sent",
+      );
+    } else if (apiStatus === 400 && captchaRejected) {
+      // Tokens are only verified server-side when Turnstile is configured.
+      pass(
+        "bot verification enforced (tokenless submission rejected)",
+        "API 400 captcha_failed",
+      );
     } else if (apiStatus === 503 && reportedFallback) {
       pass("form reports not-configured honestly (no false success)", "API 503");
     } else if (apiStatus === 502) {

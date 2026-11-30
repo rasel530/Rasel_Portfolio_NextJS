@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { contact, profile, socialLinks } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -153,6 +154,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <SiteFooter />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

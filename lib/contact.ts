@@ -26,6 +26,15 @@ export const CONTACT_LIMITS = {
   message: { min: 10, max: 5000 },
 } as const;
 
+/**
+ * The Turnstile action for this form.
+ *
+ * Sent as the widget's `action`, echoed back by Cloudflare, and verified on the
+ * server — so a token minted for a different surface cannot be replayed here.
+ * Shared by the client widget and the API route.
+ */
+export const TURNSTILE_ACTION = "contact";
+
 /** Deliberately permissive: reject obvious junk, not unusual-but-valid addresses. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

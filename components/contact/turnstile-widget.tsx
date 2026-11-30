@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TURNSTILE_ACTION } from "@/lib/contact";
 
 /**
  * Cloudflare Turnstile widget.
@@ -97,6 +98,7 @@ export function TurnstileWidget({
         widgetRef.current = api.render(containerRef.current, {
           sitekey: siteKey,
           theme,
+          action: TURNSTILE_ACTION,
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(null),
           "error-callback": () => onTokenRef.current(null),

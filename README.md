@@ -236,6 +236,17 @@ disabled and logs a warning, because either half alone breaks the form. The
 server verifies every token against Cloudflare's Siteverify API before sending;
 a failed check returns `400 captcha_failed` and delivers no mail.
 
+The server check is the canonical one: it requires `success === true`, requires
+the token to carry this form's action (`contact`), and requires the reporting
+hostname to be one of this deployment's own hostnames. On Vercel those are read
+from the `VERCEL_*` system variables, so no hand-typed value can be mistyped;
+set `TURNSTILE_HOSTNAMES` (comma-separated) only to override them. The Siteverify
+call is bounded by a 10s timeout, so a slow provider cannot hang a request.
+
+Because the widget only issues tokens for domains registered against it, add
+every domain you serve from — including `localhost` if you want the form usable
+on your dev server.
+
 > `NEXT_PUBLIC_*` values are inlined at build time, so changing the site key
 > requires a rebuild.
 

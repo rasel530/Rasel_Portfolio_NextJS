@@ -159,7 +159,14 @@ async function main() {
     const page = await context.newPage();
     const consoleErrors = [];
     page.on("console", (m) => {
-      if (m.type() === "error") consoleErrors.push(m.text());
+      if (m.type() !== "error") return;
+      // Cloudflare's Turnstile challenge runs in its own cross-origin frame and
+      // logs its own styled debug lines and CSP notices there. Those messages
+      // are not this application's errors and cannot be fixed from this code,
+      // so they are excluded by source rather than by message text.
+      const source = m.location()?.url ?? "";
+      if (source.includes("challenges.cloudflare.com")) return;
+      consoleErrors.push(m.text());
     });
     page.on("pageerror", (e) => consoleErrors.push("pageerror: " + e.message));
 

@@ -18,16 +18,12 @@ const layers = [
 export function StackVisual() {
   return (
     <RevealOnScroll className="h-full">
-      <figure className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-5 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)]">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-        />
-        <figcaption className="relative text-xs font-semibold uppercase tracking-[0.18em] text-body">
+      <figure className="h-full rounded-2xl border border-line bg-surface/70 p-5">
+        <figcaption className="text-xs font-semibold uppercase tracking-[0.18em] text-body">
           Production stacks
         </figcaption>
 
-        <div className="relative mt-4 flex flex-col">
+        <div className="mt-4 flex flex-col">
           {layers.map((layer, index) => (
             <div key={layer.id}>
               <div className="rounded-lg border border-line bg-surface-alt px-4 py-3">

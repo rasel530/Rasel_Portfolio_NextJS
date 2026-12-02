@@ -43,7 +43,7 @@ export async function SiteFooter() {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className="text-sm text-body transition-colors hover:text-accent"
+                    className="inline-block py-2 text-sm text-body transition-colors hover:text-accent"
                   >
                     {link.label}
                   </a>

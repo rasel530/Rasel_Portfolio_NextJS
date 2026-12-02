@@ -1,0 +1,4 @@
+# Critique snapshots are runtime archives, like questions/ and mocks/.
+# They are not source, so this directory ignores itself.
+*
+!.gitignore

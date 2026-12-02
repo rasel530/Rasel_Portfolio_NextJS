@@ -67,7 +67,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls={PANEL_ID}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-body transition-colors hover:border-accent hover:text-accent"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-body transition-colors hover:border-accent hover:text-accent"
       >
         {open ? (
           <X className="h-5 w-5" aria-hidden="true" />

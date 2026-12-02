@@ -3,8 +3,6 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id: string;
-  /** Small uppercase label above the heading. */
-  eyebrow?: string;
   title?: string;
   description?: string;
   /** Right-aligned control, e.g. a "View all" link. */
@@ -17,13 +15,19 @@ interface SectionProps {
 /**
  * Shared section shell.
  *
- * Centralising the landmark, the heading hierarchy and the content width is
- * what keeps the eight sections visually consistent and accessible — each
- * section heading becomes the accessible name of its landmark.
+ * Centralising the landmark, the heading hierarchy and the content width is what
+ * keeps the eight sections consistent and accessible — each section heading
+ * becomes the accessible name of its landmark.
+ *
+ * There is deliberately no eyebrow prop: a label above a heading is decoration
+ * the heading does not need. The heading carries its own weight.
+ *
+ * Anchor offset is handled once in `globals.css` via `scroll-padding-top`, so
+ * sections carry no per-section scroll margin of their own (stacking the two
+ * pushed every jump past its target).
  */
 export function Section({
   id,
-  eyebrow,
   title,
   description,
   action,
@@ -37,7 +41,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("scroll-mt-24 py-16 sm:py-20 lg:py-24", className)}
+      className={cn("py-16 sm:py-20 lg:py-24", className)}
     >
       <div
         className={cn(
@@ -45,18 +49,13 @@ export function Section({
           containerClassName,
         )}
       >
-        {(eyebrow || title || action) && (
+        {(title || action) && (
           <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
             <div className="max-w-2xl">
-              {eyebrow && (
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  {eyebrow}
-                </p>
-              )}
               {title && (
                 <h2
                   id={headingId}
-                  className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl"
+                  className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl"
                 >
                   {title}
                 </h2>

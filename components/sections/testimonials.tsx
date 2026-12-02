@@ -13,7 +13,7 @@ function initialsOf(name: string): string {
 }
 
 /**
- * Section 7 — Testimonials, with an honest fallback.
+ * Section 7 â€” Testimonials, with an honest fallback.
  *
  * If `testimonials` is empty the same section renders the "How I Work"
  * workflow instead, so the section is never padded with invented quotes and
@@ -25,11 +25,10 @@ export function TestimonialsSection() {
   return (
     <Section
       id="testimonials"
-      eyebrow={hasTestimonials ? "Testimonials" : "How I Work"}
-      title={hasTestimonials ? "What Clients & Colleagues Say" : "How I Work"}
+      title={hasTestimonials ? "What colleagues say" : "How I work"}
       description={
         hasTestimonials
-          ? "Feedback from clients and leaders I have worked with."
+          ? "People I have worked with, in their own words."
           : "A practical engineering workflow, from first conversation to delivery."
       }
       className="border-b border-line"
@@ -39,11 +38,7 @@ export function TestimonialsSection() {
           {testimonials.map((item, index) => (
             <li key={item.id} className="flex">
               <RevealOnScroll delay={index * 90} className="flex w-full">
-                <figure className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)]">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                  />
+                <figure className="flex w-full flex-col rounded-2xl border border-line bg-surface/70 p-6">
                   <Quote
                     className="relative h-5 w-5 text-accent"
                     aria-hidden="true"

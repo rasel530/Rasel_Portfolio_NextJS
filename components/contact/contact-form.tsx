@@ -16,7 +16,6 @@ type Status = "idle" | "submitting" | "success" | "error";
 const FIELD_CLASS =
   "w-full rounded-lg border bg-page px-3.5 py-2.5 text-sm text-ink transition-colors " +
   "placeholder:text-body/70 focus:border-accent aria-[invalid=true]:border-danger";
-
 interface ContactFormProps {
   fallbackEmail: string;
   /** When present, a Turnstile token is required before submitting. */
@@ -44,6 +43,9 @@ export function ContactForm({
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   // Bumping this clears the widget; a token is only valid for one attempt.
   const [turnstileReset, setTurnstileReset] = useState(0);
+  // True when the challenge itself could not load, so asking for a token
+  // would be an instruction the visitor cannot follow.
+  const [captchaUnavailable, setCaptchaUnavailable] = useState(false);
   const prefix = useId();
 
   const fieldId = (name: string) => `${prefix}-${name}`;
@@ -75,12 +77,19 @@ export function ContactForm({
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       message: String(data.get("message") ?? ""),
-      company: String(data.get("company") ?? ""),
+      contactRef: String(data.get("contactRef") ?? ""),
     };
 
     const local = validateContact(values);
     if (!local.ok) {
       fail("Please correct the highlighted fields.", local.errors);
+      return;
+    }
+
+    if (turnstileSiteKey && captchaUnavailable) {
+      fail(
+        `The verification couldn't load, so nothing has been sent. Your message is still in the box — email ${fallbackEmail} and it will reach me.`,
+      );
       return;
     }
 
@@ -129,6 +138,15 @@ export function ContactForm({
         return;
       }
 
+      // The honeypot fired. The server refuses rather than pretending success,
+      // because autofill can trip it for a real person.
+      if (payload?.error === "honeypot") {
+        fail(
+          `That submission couldn't be verified, so nothing was sent. Please email ${payload?.fallbackEmail ?? fallbackEmail} instead.`,
+        );
+        return;
+      }
+
       if (response.status === 400 && payload?.fields) {
         fail("Please correct the highlighted fields.", payload.fields);
         return;
@@ -165,13 +183,13 @@ export function ContactForm({
       {/* Honeypot: hidden from sight and from assistive technology, and
           skipped by keyboard navigation. Only automated submissions fill it. */}
       <div aria-hidden="true" className="absolute h-px w-px overflow-hidden">
-        <label htmlFor={fieldId("company")}>Company</label>
+        <label htmlFor={fieldId("contactRef")}>Leave this field empty</label>
         <input
-          id={fieldId("company")}
-          name="company"
+          id={fieldId("contactRef")}
+          name="contactRef"
           type="text"
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
         />
       </div>
 
@@ -192,7 +210,7 @@ export function ContactForm({
             required
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? errorId("name") : undefined}
-            className={cn(FIELD_CLASS, "mt-2", !errors.name && "border-line-strong")}
+            className={cn(FIELD_CLASS, "mt-2", !errors.name && "border-field")}
           />
           {errors.name && (
             <p id={errorId("name")} className="mt-2 text-sm text-danger">
@@ -220,7 +238,7 @@ export function ContactForm({
             className={cn(
               FIELD_CLASS,
               "mt-2",
-              !errors.email && "border-line-strong",
+              !errors.email && "border-field",
             )}
           />
           {errors.email && (
@@ -249,7 +267,7 @@ export function ContactForm({
           className={cn(
             FIELD_CLASS,
             "mt-2 resize-y",
-            !errors.message && "border-line-strong",
+            !errors.message && "border-field",
           )}
         />
         {errors.message && (
@@ -264,6 +282,7 @@ export function ContactForm({
           siteKey={turnstileSiteKey}
           onToken={setTurnstileToken}
           resetSignal={turnstileReset}
+          onFailure={() => setCaptchaUnavailable(true)}
         />
       ) : null}
 

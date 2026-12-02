@@ -11,7 +11,7 @@ export function Wordmark({ className }: { className?: string }) {
       className={`font-mono text-base font-bold tracking-[0.12em] text-ink ${className ?? ""}`}
     >
       RASEL
-      <span className="text-accent [text-shadow:0_0_12px_var(--glow)]">.DEV</span>
+      <span className="text-accent">.DEV</span>
     </span>
   );
 }

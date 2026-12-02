@@ -45,9 +45,14 @@ export async function POST(request: Request) {
     );
   }
 
-  // Honeypot tripped: report success so the bot does not retry, deliver nothing.
+  // Honeypot tripped. Never report success: a password manager can autofill
+  // this field for a real person, and an `ok` would tell them their message
+  // was delivered when it was discarded. Say plainly that nothing was sent.
   if (isHoneypotTripped(result.data)) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(
+      { ok: false, error: "honeypot", fallbackEmail: contact.email },
+      { status: 400 },
+    );
   }
 
   // Bot verification. Enforced only once a Turnstile secret is configured, so

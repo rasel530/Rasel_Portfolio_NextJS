@@ -16,12 +16,8 @@ const ORBIT = [
 ];
 
 /** Radius of the orbit, as a percentage of the container width. */
-const ORBIT_RADIUS = 46;
+const ORBIT_RADIUS = 47;
 
-/**
- * Position of an orbit item on a circle, in percent of the container.
- * Index 0 starts at the top and the rest follow clockwise.
- */
 function orbitPosition(index: number, total: number) {
   const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
   return {
@@ -33,16 +29,20 @@ function orbitPosition(index: number, total: number) {
 /**
  * Section 1 — Hero.
  *
- * The only <h1> on the page. The headline keeps the real name and designation.
- * The portrait sits in a neon frame with an orbit of tech chips; the orbit and
- * float are decorative and turn off under reduced motion.
+ * The only <h1> on the page, and it carries the name alone; the current title
+ * follows as a real line of text at a smaller step, with the technical
+ * discipline beneath it. That ordering is what a hiring manager needs first.
+ *
+ * The portrait sits inside a ring of technology chips. The chips are hidden
+ * below `md`, where they clipped the viewport edge, and the nameplate lives
+ * outside the image so nothing overlaps it.
  */
 export function Hero() {
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate scroll-mt-24 overflow-hidden border-b border-line"
+      className="relative isolate overflow-hidden border-b border-line"
     >
       <div
         aria-hidden="true"
@@ -50,125 +50,95 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-accent/10 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-accent/10 blur-3xl"
       />
 
       <div className="mx-auto w-full max-w-page px-5 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
-          <div className="order-2 lg:order-1">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-accent backdrop-blur-sm">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
-              />
-              14+ Years Building for the Web
-            </p>
-
-            <h1 id="hero-title" className="mt-6">
-              <span className="block text-sm font-semibold uppercase tracking-[0.2em] text-body">
-                {profile.name}
-              </span>
-              <span className="mt-3 block text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                {profile.designation}
-              </span>
-              <span className="neon-text mt-3 block text-4xl font-bold leading-[1.05] tracking-tight text-accent sm:text-5xl lg:text-6xl">
-                {profile.designationLong.split(" & ")[1] ?? profile.designationLong}
-              </span>
+        <div className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-20">
+          <div className="lg:order-1">
+            <h1
+              id="hero-title"
+              className="text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            >
+              {profile.name}
             </h1>
 
-            <p className="mt-6 text-lg text-body sm:text-xl">
-              Focused on{" "}
-              <Typewriter phrases={profile.roles} className="text-accent" />
+            <p className="mt-4 text-xl font-medium text-accent sm:text-2xl">
+              {profile.designation}
             </p>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg">
-              {profile.summary}
+            <p className="mt-2 text-base text-body">
+              <Typewriter text={profile.discipline} />
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button href="#projects">
-                View My Projects
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button href="#contact" variant="secondary">
-                Get in Touch
-              </Button>
-            </div>
-
-            <SocialLinks className="mt-9" />
-
-            <p className="mt-7 flex items-center gap-2 text-sm text-body">
+            <p className="mt-5 flex items-center gap-2 text-sm text-body">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 shrink-0 rounded-full bg-accent"
               />
               {profile.availability}
             </p>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-body">
+              {profile.summary}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button href="#projects">
+                View my projects
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href="#contact" variant="secondary">
+                Get in touch
+              </Button>
+            </div>
+
+            <SocialLinks className="mt-7" />
           </div>
 
-          <div className="order-1 lg:order-2">
-            <div className="relative mx-auto aspect-square w-full max-w-sm lg:max-w-md">
-              {/* Glowing halo behind the portrait. */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-6 rounded-full bg-accent/20 blur-3xl"
-              />
+          <div className="lg:order-2">
+            <figure className="mx-auto w-full max-w-sm">
+              <div className="relative mx-auto aspect-square w-full">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-8 rounded-full bg-accent/10 blur-3xl"
+                />
 
-              {/* Orbit: the ring rotates, each chip counter-rotates to stay upright.
-                  It sits above the portrait so no chip is hidden behind it. */}
-              <div
-                aria-hidden="true"
-                className="orb-float pointer-events-none absolute inset-0"
-                style={{ zIndex: 20 }}
-              >
-                <div className="orbit absolute inset-0">
-                  {ORBIT.map((label, index) => {
-                    const { x, y } = orbitPosition(index, ORBIT.length);
-                    return (
-                      <span
-                        key={label}
-                        className="orbit-chip absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-[0_0_14px_var(--glow)] backdrop-blur-sm"
-                        style={{ left: `${x}%`, top: `${y}%` }}
-                      >
-                        {label}
-                      </span>
-                    );
-                  })}
+                {/* Orbit: decorative, and only where there is room for it. */}
+                <div
+                  aria-hidden="true"
+                  className="orb-float pointer-events-none absolute inset-0 hidden md:block"
+                  style={{ zIndex: 20 }}
+                >
+                  <div className="orbit absolute inset-0">
+                    {ORBIT.map((label, index) => {
+                      const { x, y } = orbitPosition(index, ORBIT.length);
+                      return (
+                        <span
+                          key={label}
+                          className="orbit-chip absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-sm"
+                          style={{ left: `${x}%`, top: `${y}%` }}
+                        >
+                          {label}
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              <figure
-                className="absolute inset-x-[14%] top-[10%] bottom-[10%] flex flex-col"
-                style={{ zIndex: 1 }}
-              >
-                <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2rem] border border-accent/40 bg-surface shadow-[0_0_0_1px_var(--line),0_0_40px_var(--glow),0_0_90px_var(--glow-pink)]">
+                <div className="absolute inset-x-[22%] top-[14%] bottom-[18%] overflow-hidden rounded-2xl border border-line bg-surface-alt">
                   <Image
                     src={profile.portrait.src}
                     alt={profile.portrait.alt}
                     width={profile.portrait.width}
                     height={profile.portrait.height}
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 320px, 260px"
+                    sizes="(min-width: 1024px) 260px, 200px"
                     preload
                     className="h-full w-full object-cover"
                   />
-                  {/* Caption sits on the photo, so the orbit keeps the space below it. */}
-                  <div
-                    className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-16 text-left"
-                    style={{
-                      background:
-                        "linear-gradient(to top, rgba(4,6,12,0.88), rgba(4,6,12,0))",
-                    }}
-                  >
-                    <span className="block text-sm font-semibold text-white">
-                      {profile.name}
-                    </span>
-                    <span className="block text-xs text-white/75">
-                      {profile.location}
-                    </span>
-                  </div>
                 </div>
-              </figure>
-            </div>
+              </div>
+            </figure>
           </div>
         </div>
       </div>

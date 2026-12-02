@@ -40,7 +40,6 @@ export function ContactSection() {
   return (
     <Section
       id="contact"
-      eyebrow="Contact"
       title={contact.heading}
       description={contact.intro}
     >
@@ -87,19 +86,32 @@ export function ContactSection() {
         </div>
 
         <RevealOnScroll className="h-full">
-          <div className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_32px_var(--glow)] sm:p-8">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-            />
-            <h3 className="relative text-base font-semibold text-ink">
-              Send a message
-            </h3>
-            <p className="relative mt-1.5 text-sm leading-relaxed text-body">
-              Fields marked as required must be completed. Your details are only
-              used to reply to you.
+          <div className="h-full rounded-2xl border border-line bg-surface/70 p-6 sm:p-8">
+            <h3 className="text-base font-semibold text-ink">Send a message</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-body">
+              All three fields are required. Your details are only used to reply
+              to you.
             </p>
-            <div className="relative mt-6">
+            <noscript>
+              <p className="mt-4 rounded-lg border border-line bg-surface-alt p-3.5 text-sm text-body">
+                This form needs JavaScript to send. Please email{" "}
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="font-medium text-accent underline underline-offset-4"
+                >
+                  {contact.email}
+                </a>{" "}
+                or call{" "}
+                <a
+                  href={contact.phone.href}
+                  className="font-medium text-accent underline underline-offset-4"
+                >
+                  {contact.phone.display}
+                </a>{" "}
+                instead.
+              </p>
+            </noscript>
+            <div className="mt-6">
               <ContactForm
                 fallbackEmail={contact.email}
                 turnstileSiteKey={getTurnstileSiteKey()}

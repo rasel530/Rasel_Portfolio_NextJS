@@ -20,9 +20,8 @@ export function ProjectsSection() {
   return (
     <Section
       id="projects"
-      eyebrow="Featured Projects"
-      title="Case Studies"
-      description="Real business solutions built with modern technologies."
+      title="Selected work"
+      description="Four systems running in production or under active development."
       className="border-b border-line"
       action={
         github ? (
@@ -33,11 +32,13 @@ export function ProjectsSection() {
         ) : null
       }
     >
-      <ul className="grid gap-6 md:grid-cols-2">
+      {/* Every card is one size: rows share a height and cards stretch to it,
+          so the grid reads as a set rather than four ragged blocks. */}
+      <ul className="grid auto-rows-fr gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <li key={project.id} className="flex">
             <RevealOnScroll className="flex w-full">
-            <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/70 shadow-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_36px_var(--glow)]">
+            <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/70 shadow-card transition-colors duration-300 hover:border-line-strong">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-alt">
                 <Image
                   src={project.image.src}
@@ -88,7 +89,7 @@ export function ProjectsSection() {
 
                 {project.caseStudy && (
                   <details className="mt-5 border-t border-line pt-4">
-                    <summary className="cursor-pointer text-sm font-medium text-accent marker:text-accent">
+                    <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent marker:text-accent">
                       Case study
                     </summary>
                     <dl className="mt-4 space-y-4">

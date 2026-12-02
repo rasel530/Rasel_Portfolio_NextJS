@@ -70,22 +70,34 @@ interface TurnstileWidgetProps {
   onToken: (token: string | null) => void;
   /** Increment to clear the widget and its token after a submission. */
   resetSignal: number;
+  /**
+   * Called when the challenge cannot load at all (blocked script, outage).
+   * The form uses this to stop asking for a verification that will never
+   * appear.
+   */
+  onFailure?: () => void;
 }
 
 export function TurnstileWidget({
   siteKey,
   onToken,
   resetSignal,
+  onFailure,
 }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
+  const onFailureRef = useRef(onFailure);
   const [failed, setFailed] = useState(false);
 
-  // Keep the latest callback without re-rendering the widget.
+  // Keep the latest callbacks without re-rendering the widget.
   useEffect(() => {
     onTokenRef.current = onToken;
   }, [onToken]);
+
+  useEffect(() => {
+    onFailureRef.current = onFailure;
+  }, [onFailure]);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,7 +117,10 @@ export function TurnstileWidget({
         });
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) {
+          setFailed(true);
+          onFailureRef.current?.();
+        }
       });
 
     return () => {

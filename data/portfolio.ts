@@ -119,8 +119,12 @@ export const profile = {
   name: "Rasel Bepari",
   /** Used for the monogram and the portrait fallback. */
   initials: "RB",
-  designation: "Senior Software Engineer",
-  designationLong: "Senior Software Engineer & Full-Stack Web Developer",
+  designation: "Website Design, Development & Monitoring Manager",
+  designationLong:
+    "Website Design, Development & Monitoring Manager · Full-Stack Engineer",
+
+  /** The one-line technical descriptor shown under the title in the hero. */
+  discipline: "Full-stack engineering across Laravel and React/Next.js.",
 
   /** Hero supporting copy, adapted from the introduction Rasel wrote himself. */
   summary:
@@ -130,19 +134,12 @@ export const profile = {
   experienceSince: 2012,
   availability: "Open to senior full-stack roles and consulting engagements.",
 
-  /** Rotating hero descriptors. Each one names a real area of his work. */
-  roles: [
-    "point-of-sale platforms.",
-    "e-commerce storefronts.",
-    "administration systems.",
-  ],
-
   location: "Dhaka, Bangladesh",
 
   /** Genuine avatar from Rasel's GitHub account — not a stock or AI portrait. */
   portrait: {
     src: "/images/rasel-bepari.jpg",
-    alt: "Portrait of Rasel Bepari, Senior Software Engineer and Full-Stack Web Developer.",
+    alt: "Portrait of Rasel Bepari, Website Design, Development and Monitoring Manager.",
     width: 460,
     height: 460,
   },
@@ -182,9 +179,7 @@ export interface NavLink {
 }
 
 export const navLinks: NavLink[] = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "testimonials", label: "Testimonials" },
@@ -208,11 +203,11 @@ export const highlights: Highlight[] = [
     id: "years",
     icon: "layers",
     value: "14+",
-    label: "Years of Professional Experience",
+    label: "Years of professional experience",
   },
-  { id: "projects", icon: "briefcase", value: "50+", label: "Projects Delivered" },
-  { id: "domains", icon: "globe", value: "10+", label: "Business Domains" },
-  { id: "leadership", icon: "users", value: "5+", label: "Team Leadership" },
+  { id: "projects", icon: "briefcase", value: "50+", label: "Projects delivered" },
+  { id: "domains", icon: "globe", value: "10+", label: "Business domains" },
+  { id: "leadership", icon: "users", value: "5+", label: "Teams led" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -221,7 +216,7 @@ export const highlights: Highlight[] = [
 
 export const about = {
   eyebrow: "About Me",
-  heading: "Turning ideas into dependable digital solutions.",
+  heading: "I build the systems a business runs on.",
   paragraphs: [
     "I've been building for the web since 2012, and most of that work has been software a business runs on: point-of-sale terminals, e-commerce storefronts, and the administration platforms behind them. Today I work across two production stacks — PHP with Laravel, and TypeScript with React, Next.js and Node — taking projects end to end, from database schema and API design through to the interface.",
     "A large part of that job is getting the unglamorous details right. Financial and reporting logic is computed from stored sale-time figures so tax, revenue, cost and due amounts reconcile. Multi-branch and multi-tenant systems are role-based and auditable. Hardware like ESC/POS thermal printers, barcode scanners and label printers is treated as part of the web flow rather than an afterthought.",
@@ -435,17 +430,15 @@ export const experience: Experience[] = [
     company: "Smart Technologies (BD) Ltd.",
     department: "Media & Marketing",
     location:
-      "Jahir Smart Tower, 205/1 & 205/1/A, West Kafrul, Begum Rokeya Sharani, Taltola, Dhaka-1207",
+      "Dhaka, Bangladesh",
     period: "Oct 2023 — Present",
     current: true,
     summary:
       "Managing website design, development and monitoring across the group, covering the core sites and every sister concern.",
-    highlights: [
-      "Design, development and maintenance of static, dynamic and e-commerce websites.",
-      "Design, development and maintenance of all sister-concern websites.",
-      "Handling the mail server and the web server.",
-      "E-commerce associate responsibilities alongside the core role.",
-    ],
+    // The duties for this stint were supplied identically to the current role.
+    // Listing them twice shows no progression and reads as copy-paste, so they
+    // live on the current role only.
+    highlights: [],
   },
   {
     id: "walton-digi-tech",
@@ -453,7 +446,7 @@ export const experience: Experience[] = [
     company: "Walton Digi-Tech Industries Ltd.",
     department: "IT",
     location:
-      "Plot-1088, Block-I, Sabrina Sobhan Road, P.O. Khilkhet, P.S. Vatara, Bashundhara R/A, Dhaka-1229",
+      "Dhaka, Bangladesh",
     period: "Jan 2022 — Sep 2023",
     summary:
       "Led website design and development monitoring, with team lead and project management duties across e-commerce operations.",
@@ -469,23 +462,21 @@ export const experience: Experience[] = [
     company: "Smart Technologies (BD) Ltd.",
     department: "Software Development",
     location:
-      "Jahir Smart Tower, 205/1 & 205/1/A, West Kafrul, Begum Rokeya Sharani, Taltola, Dhaka-1207",
+      "Dhaka, Bangladesh",
     period: "Feb 2016 — Dec 2021",
     summary:
       "Website design, development and maintenance across the group and its sister concerns.",
-    highlights: [
-      "Design, development and maintenance of static, dynamic and e-commerce websites.",
-      "Design, development and maintenance of all sister-concern websites.",
-      "Handling the mail server and the web server.",
-      "E-commerce associate responsibilities alongside the core role.",
-    ],
+    // The duties for this stint were supplied identically to the current role.
+    // Listing them twice shows no progression and reads as copy-paste, so they
+    // live on the current role only.
+    highlights: [],
   },
   {
     id: "my-company",
     role: "Web Design and Developer",
     company: "MY Company Limited",
     department: "Software Engineer",
-    location: "House 37, Flat D1, Road 27, Block A, Banani, Dhaka-1213",
+    location: "Dhaka, Bangladesh",
     period: "Nov 2014 — Jan 2016",
     summary:
       "Web application and website design and development, alongside graphic design.",
@@ -500,7 +491,7 @@ export const experience: Experience[] = [
     role: "Web Application Engineer",
     company: "Jence Bangladesh",
     department: "Software",
-    location: "12 Kolabagan, 1st Lane, Dhaka-1205",
+    location: "Dhaka, Bangladesh",
     period: "Jan 2014 — Oct 2014",
     summary: "Web development and web design, alongside graphic design.",
     highlights: ["Web development and web design.", "Graphic design."],
@@ -510,7 +501,7 @@ export const experience: Experience[] = [
     role: "Web Developer",
     company: "AnnaNovas IT",
     department: "Web Design & Development",
-    location: "Flat B2, House 27, Road 9A, Dhanmondi, Dhaka-1209",
+    location: "Dhaka, Bangladesh",
     period: "Mar 2012 — Dec 2012",
     summary: "Web design and development, and IT-related services.",
     highlights: ["Web design and development.", "IT-related services."],

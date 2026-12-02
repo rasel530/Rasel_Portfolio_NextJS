@@ -9,8 +9,13 @@ export interface ContactFormValues {
   name: string;
   email: string;
   message: string;
-  /** Honeypot field. Must always be empty — see `isHoneypotTripped`. */
-  company: string;
+  /**
+   * Honeypot field. Must always be empty — see `isHoneypotTripped`.
+   *
+   * The name is deliberately obscure. Calling it "company" made password
+   * managers and autofill target it, which silently discarded real enquiries.
+   */
+  contactRef: string;
 }
 
 export type ContactFieldName = "name" | "email" | "message";
@@ -51,7 +56,7 @@ export function validateContact(input: unknown): ContactValidationResult {
   const name = asTrimmedString(source.name);
   const email = asTrimmedString(source.email);
   const message = asTrimmedString(source.message);
-  const company = asTrimmedString(source.company);
+  const contactRef = asTrimmedString(source.contactRef);
 
   const errors: ContactFieldErrors = {};
 
@@ -78,10 +83,10 @@ export function validateContact(input: unknown): ContactValidationResult {
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
-  return { ok: true, data: { name, email, message, company } };
+  return { ok: true, data: { name, email, message, contactRef } };
 }
 
 /** True when the hidden field was filled in, which only a bot would do. */
 export function isHoneypotTripped(values: ContactFormValues): boolean {
-  return values.company.length > 0;
+  return values.contactRef.length > 0;
 }

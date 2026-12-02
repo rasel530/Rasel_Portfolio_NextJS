@@ -45,8 +45,8 @@ export function SocialLinks({
                 "inline-flex items-center rounded-lg border border-line text-body transition-colors",
                 "hover:border-accent hover:text-accent",
                 variant === "pill"
-                  ? "gap-2 px-3 py-1.5 text-sm"
-                  : "h-9 w-9 justify-center",
+                  ? "min-h-11 gap-2 px-3.5 text-sm"
+                  : "h-11 w-11 justify-center",
               )}
             >
               <IconComponent

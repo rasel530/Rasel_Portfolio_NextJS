@@ -24,7 +24,7 @@ const geistMono = Geist_Mono({
 const siteUrl = getSiteUrl();
 
 const description =
-  "Senior Software Engineer and Full-Stack Web Developer based in Dhaka, Bangladesh. Builds POS, e-commerce and business applications with Laravel, React and Next.js.";
+  "Website Design, Development and Monitoring Manager at Smart Technologies (BD) Ltd., Dhaka. Full-stack engineering across Laravel and React/Next.js for point-of-sale, e-commerce and business administration systems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   category: "technology",
   keywords: [
     "Rasel Bepari",
-    "Senior Software Engineer",
-    "Full-Stack Web Developer",
+    "Website Design Development and Monitoring Manager",
+    "Full-Stack Engineer",
     "Laravel Developer",
     "Next.js Developer",
     "POS System Developer",

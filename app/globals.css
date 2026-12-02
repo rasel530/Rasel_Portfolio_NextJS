@@ -38,6 +38,9 @@
   /* Lines */
   --line: #dce5f0;
   --line-strong: #c2d1e4;
+  /* Field boundary: the only edge a form control has, so it must clear 3:1
+     against the card. --line-strong was 1.55:1 here. */
+  --field-border: #7c93b1;
 
   /* Status */
   --danger: #b91c1c;
@@ -71,6 +74,7 @@
 
   --line: #1e3350;
   --line-strong: #2a4467;
+  --field-border: #4a6a94;
 
   /* Status */
   --danger: #f87171;
@@ -106,6 +110,7 @@
 
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-field: var(--field-border);
 
   --color-danger: var(--danger);
   --color-success: var(--success);
@@ -121,8 +126,9 @@
 
 @layer base {
   html {
-    /* Keep anchor targets clear of the sticky header. */
-    scroll-padding-top: 5.5rem;
+    /* Keep anchor targets clear of the sticky header — the ONLY offset.
+       Sections must not add their own scroll margin too. */
+    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -146,10 +152,9 @@
     text-wrap: pretty;
   }
 
-  /* Anchor targets sit below the sticky header on every browser. */
-  :target {
-    scroll-margin-top: 5.5rem;
-  }
+  /* Anchor offset lives in exactly one place: `scroll-padding-top` on <html>.
+     A `:target { scroll-margin-top }` rule here would stack with it and land
+     every jump 64px past its section. */
 
   /* A single, consistent, always-visible focus indicator for keyboard users.
      No border-radius here — it would flatten the radius of pills and cards. */
@@ -161,6 +166,43 @@
   ::selection {
     background-color: var(--accent);
     color: var(--accent-solid-fg);
+  }
+
+  /* Browser surfaces belong to the design too: the caret, the scrollbar and
+     the numerals in tabular data otherwise ship with OS defaults. */
+  html {
+    caret-color: var(--accent);
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+  }
+
+  /* Data and figures line up. */
+  table,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Links that carry a border keep their underline clear of the glyphs. */
+  a {
+    text-underline-offset: 0.2em;
   }
 
   /* Smooth scrolling is an enhancement, never a requirement. */
@@ -210,13 +252,6 @@
     }
   }
 
-  /* Neon headline text. */
-  .neon-text {
-    text-shadow:
-      0 0 12px var(--glow),
-      0 0 30px var(--glow);
-  }
-
   /* Blinking caret for the typewriter line. */
   .caret {
     display: inline-block;
@@ -225,7 +260,6 @@
     margin-left: 4px;
     vertical-align: -0.15em;
     background: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
   }
   @media (prefers-reduced-motion: no-preference) {
     .caret {

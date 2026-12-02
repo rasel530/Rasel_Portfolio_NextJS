@@ -10,7 +10,6 @@ export function AboutSection() {
   return (
     <Section
       id="about"
-      eyebrow={about.eyebrow}
       title={about.heading}
       className="border-b border-line"
     >
@@ -30,7 +29,7 @@ export function AboutSection() {
           ))}
 
           <Button href="#experience" variant="secondary" className="mt-8">
-            Learn More About Me
+            See my work history
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>

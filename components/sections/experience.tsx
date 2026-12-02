@@ -13,9 +13,8 @@ export function ExperienceSection() {
   return (
     <Section
       id="experience"
-      eyebrow="Professional Experience"
-      title="Work History"
-      description="Key roles and responsibilities in my career journey."
+      title="Fourteen years, six roles"
+      description="From junior web developer in 2012 to managing the group's web estate today."
       className="border-b border-line"
     >
       <ol className="relative">

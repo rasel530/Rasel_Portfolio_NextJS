@@ -61,7 +61,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
               />
-              12+ Years Building for the Web
+              14+ Years Building for the Web
             </p>
 
             <h1 id="hero-title" className="mt-6">

@@ -204,7 +204,12 @@ export const sectionIds: string[] = navLinks.map((link) => link.id);
 /* -------------------------------------------------------------------------- */
 
 export const highlights: Highlight[] = [
-  { id: "years", icon: "layers", value: "12+", label: "Years Experience" },
+  {
+    id: "years",
+    icon: "layers",
+    value: "14+",
+    label: "Years of Professional Experience",
+  },
   { id: "projects", icon: "briefcase", value: "50+", label: "Projects Delivered" },
   { id: "domains", icon: "globe", value: "10+", label: "Business Domains" },
   { id: "leadership", icon: "users", value: "5+", label: "Team Leadership" },
